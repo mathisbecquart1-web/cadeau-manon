@@ -87,6 +87,8 @@
   .btns a { flex: 1; text-align: center; text-decoration: none; font: 700 13px "Space Mono", monospace; padding: 12px 6px; border-radius: 12px; color: #fff; }
   .btns a.pied { background: var(--sarcelle); }
   .btns a.bus { background: var(--lilas); }
+  .btns a.resa, a.resa { background: var(--rose); color: #fff; }
+  label.c a.resa { display: inline-block; margin-top: 6px; text-decoration: none; font: 700 12px "Space Mono", monospace; padding: 8px 10px; border-radius: 10px; }
   h3.g { font-size: 22px; margin: 22px 4px 4px; }
   footer { text-align: center; font: 600 22px Caveat, cursive; padding: 30px 0 50px; color: var(--rose); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -138,7 +140,7 @@
     <div class="r"><div class="h">8h15</div><div><p>Petit-déj, puis à pied jusqu'à la place Saint-Marc (48 min, 3,6 km) par Piazzale Roma, le Rialto et les Mercerie : Venise encore vide le matin.</p><p class="note bateau">Si épuisés : vaporetto ligne 2 Tronchetto → San Marco (~35 min, 9,50 €), la plus belle vue sur le Grand Canal.</p></div></div>
     <div class="r"><div class="h">9h15</div><div><p><a class="lieu" href="#y-doges"><b>Palais des Doges</b></a> (1h30-2h, 35 €, 30 € si acheté plus d'un mois avant). Le pont des Soupirs se voit de l'intérieur. Musée Correr inclus.</p><p><span class="opt">option</span> Itinéraires secrets : visite guidée des prisons et passages cachés (~20-26 €, places limitées).</p></div></div>
     <div class="r"><div class="h">11h30</div><div><p><a class="lieu" href="#y-san_marco"><b>Basilique Saint-Marc</b></a>, sur le créneau réservé (10 €). <span class="opt">option</span> Pala d'Oro (+10 €) ou billet complet avec la <b>terrasse des chevaux</b> au-dessus de la place (30 €).</p></div></div>
-    <div class="r"><div class="h">13h00</div><div><p>Midi rapide : tramezzini, cicchetti ou pasta à emporter chez <a class="lieu" href="#y-dal_moros">Dal Moro's</a> (Castello).</p></div></div>
+    <div class="r"><div class="h">13h00</div><div><p>Midi rapide : tramezzini ou cicchetti près de Saint-Marc (Dal Moro's, les pâtes à emporter, est fermé le mardi).</p></div></div>
     <div class="r"><div class="h">14h30</div><div><p>Balade : <a class="lieu" href="#y-bovolo"><b>Scala Contarini del Bovolo</b></a> (escalier en colimaçon, ~10 €), puis <a class="lieu" href="#y-acqua_alta"><b>Libreria Acqua Alta</b></a> (gratuit : les livres dans des gondoles, le chat).</p><p><span class="opt">option</span> <b>Campanile</b> de Saint-Marc (15 €), la vue d'en haut sur toute la ville.</p></div></div>
     <div class="r"><div class="h">16h45</div><div><p>Coucher de soleil sur la <b>Riva degli Schiavoni</b>, face à l'île de San Giorgio, ou sur le pont de l'Accademia (gratuit).</p><p><span class="opt">option</span> <a class="lieu" href="#y-san_giorgio"><b>San Giorgio Maggiore</b></a> : en bateau seulement (ligne 2 depuis San Zaccaria, 9,50 € par trajet), clocher avec vue sur Saint-Marc (~8 €).</p></div></div>
     <div class="r"><div class="h">19h30</div><div><p>Dîner côté Rialto ou San Polo, sur le chemin du retour, puis ~40 min à pied jusqu'à l'hôtel.</p><p class="note bateau">Si épuisés : vaporetto ligne 2 du Rialto ou de San Marco jusqu'à Tronchetto (9,50 €).</p></div></div>
@@ -239,19 +241,19 @@
 <!-- ============ À RÉSERVER ============ -->
 <h2 id="reserver">À réserver<small>coche quand c'est fait</small></h2>
 <div class="carte" id="taches">
-  <label class="c"><input type="checkbox" id="t-valise"><span class="t"><b>Valise cabine easyJet</b> (si besoin) : vous n'avez qu'un petit sac sous le siège chacun (45 × 36 × 20 cm).<small>Moins cher si c'est ajouté tôt</small></span><span class="date">au plus tôt</span></label>
-  <label class="c"><input type="checkbox" id="t-hotel" checked><span class="t"><b>Hôtel</b> : réservé sur Booking, arrivée 15h-16h validée, à payer sur place. Demander à laisser les sacs le 25 après 11h.<small>Annulation gratuite jusqu'au 14 février 23h59</small></span><span class="date">fait</span></label>
-  <label class="c"><input type="checkbox" id="t-checkin"><span class="t"><b>Enregistrement en ligne easyJet</b>, aller et retour (ouvre 30 jours avant), cartes d'embarquement dans l'appli</span><span class="date">dès le 23 janv.</span></label>
-  <label class="c"><input type="checkbox" id="t-ceam"><span class="t"><b>Carte européenne d'assurance maladie</b> (gratuite, sur ameli.fr), une pour chacun<small>Délai d'envoi d'environ 2 semaines</small></span><span class="date">avant 1er fév.</span></label>
-  <label class="c"><input type="checkbox" id="t-doges"><span class="t"><b>Palais des Doges</b> en ligne (30 € au lieu de 35 €), pour le mardi 23 à 9h15<small>palazzoducale.visitmuve.it</small></span><span class="date">avant 22 janv.</span></label>
-  <label class="c"><input type="checkbox" id="t-secrets"><span class="t"><b>Itinéraires secrets</b> si vous les voulez (peu de places)</span><span class="date">avant 22 janv.</span></label>
-  <label class="c"><input type="checkbox" id="t-basilique"><span class="t"><b>Basilique Saint-Marc</b>, créneau du mardi 23 vers 11h30 (billets nominatifs)<small>tickets.basilicasanmarco.it</small></span><span class="date">avant 8 fév.</span></label>
-  <label class="c"><input type="checkbox" id="t-diner"><span class="t"><b>Taverna La Fenice</b>, mercredi 24 à 19h15, table pour 2 : sur TheFork ou au <a href="tel:+390415223856">+39 041 522 3856</a>. Préciser « niente pesce » pour Mathis.</span><span class="date">avant 10 fév.</span></label>
-  <label class="c"><input type="checkbox" id="t-gondole"><span class="t"><b>Gondole de mercredi 18h20</b> : mardi après-midi, passer à la station Santa Maria del Giglio et fixer l'heure avec un gondolier (90 € en liquide, prévoir des billets). Ou réserver en ligne une « private gondola ride » à heure fixe (plus cher, ~150-200 €).</span><span class="date">mardi 23</span></label>
-  <label class="c"><input type="checkbox" id="t-gugg"><span class="t"><b>Peggy Guggenheim</b> ou Accademia, mercredi 24 à 10h30, créneau en ligne<small>guggenheim-venice.it</small></span><span class="date">avant 17 fév.</span></label>
-  <label class="c"><input type="checkbox" id="t-atvo"><span class="t"><b>Bus ATVO</b> A/R : en ligne (webticketing.atvo.it) ou au distributeur de l'aéroport</span><span class="date">avant 22 fév.</span></label>
-  <label class="c"><input type="checkbox" id="t-rolling"><span class="t"><b>Vaporetto</b> : pas de pass à acheter, tout se fait à pied. Si épuisés, billet simple à 9,50 € sur place. Pass 24 h (25 €) seulement si vous faites Murano et Burano.</span><span class="date">sur place</span></label>
-  <label class="c"><input type="checkbox" id="t-maree"><span class="t"><b>La veille</b> : regarder la météo et la marée (acqua alta) sur comune.venezia.it/maree</span><span class="date">21 fév.</span></label>
+  <label class="c"><input type="checkbox" id="t-valise"><span class="t"><b>Valise cabine easyJet</b> (si besoin) : vous n'avez qu'un petit sac sous le siège chacun (45 × 36 × 20 cm).<small>Moins cher si c'est ajouté tôt</small><br><a class="resa" href="https://www.easyjet.com/fr/manage/my-bookings" target="_blank" rel="noopener">Mes réservations easyJet</a></span><span class="date">au plus tôt</span></label>
+  <label class="c"><input type="checkbox" id="t-hotel" checked><span class="t"><b>Hôtel</b> : réservé sur Booking, arrivée 15h-16h validée, à payer sur place. Demander à laisser les sacs le 25 après 11h.<small>Annulation gratuite jusqu'au 14 février 23h59</small><br><a class="resa" href="https://www.booking.com/mytrips" target="_blank" rel="noopener">Mes voyages Booking</a></span><span class="date">fait</span></label>
+  <label class="c"><input type="checkbox" id="t-checkin"><span class="t"><b>Enregistrement en ligne easyJet</b>, aller et retour (ouvre 30 jours avant), cartes d'embarquement dans l'appli<br><a class="resa" href="https://www.easyjet.com/fr/manage/my-bookings" target="_blank" rel="noopener">Mes réservations easyJet</a></span><span class="date">dès le 23 janv.</span></label>
+  <label class="c"><input type="checkbox" id="t-ceam"><span class="t"><b>Carte européenne d'assurance maladie</b> (gratuite, sur ameli.fr), une pour chacun<small>Délai d'envoi d'environ 2 semaines</small><br><a class="resa" href="https://www.ameli.fr/assure/droits-demarches/europe-international/protection-sociale-etranger/vacances-etranger" target="_blank" rel="noopener">Commander sur ameli</a></span><span class="date">avant 1er fév.</span></label>
+  <label class="c"><input type="checkbox" id="t-doges"><span class="t"><b>Palais des Doges</b> en ligne (30 € au lieu de 35 €), pour le mardi 23 à 9h15<small>palazzoducale.visitmuve.it</small><br><a class="resa" href="https://muve.vivaticket.it/en/tour/palazzo-ducale/2478" target="_blank" rel="noopener">Réserver en ligne</a></span><span class="date">avant 22 janv.</span></label>
+  <label class="c"><input type="checkbox" id="t-secrets"><span class="t"><b>Itinéraires secrets</b> si vous les voulez (peu de places)<br><a class="resa" href="https://muve.vivaticket.it/en/tour/itinerari-segreti/566" target="_blank" rel="noopener">Réserver en ligne</a></span><span class="date">avant 22 janv.</span></label>
+  <label class="c"><input type="checkbox" id="t-basilique"><span class="t"><b>Basilique Saint-Marc</b>, créneau du mardi 23 vers 11h30 (billets nominatifs)<small>tickets.basilicasanmarco.it</small><br><a class="resa" href="https://tickets.basilicasanmarco.it/it/negozio" target="_blank" rel="noopener">Réserver en ligne</a></span><span class="date">avant 8 fév.</span></label>
+  <label class="c"><input type="checkbox" id="t-diner"><span class="t"><b>Taverna La Fenice</b>, mercredi 24 à 19h15, table pour 2 : sur TheFork ou au <a href="tel:+390415223856">+39 041 522 3856</a>. Préciser « niente pesce » pour Mathis.<br><a class="resa" href="https://module.thefork.com/en_GB/module/282763-c667c/80671-654" target="_blank" rel="noopener">Réserver sur TheFork</a></span><span class="date">avant 10 fév.</span></label>
+  <label class="c"><input type="checkbox" id="t-gondole"><span class="t"><b>Gondole de mercredi 18h20</b> : mardi après-midi, passer à la station Santa Maria del Giglio et fixer l'heure avec un gondolier (90 € en liquide, prévoir des billets). Ou réserver en ligne une « private gondola ride » à heure fixe (plus cher, ~150-200 €).<br><a class="resa" href="https://www.invenicetoday.com/en/Venice-Tours/gondola-tours/private-gondola-ride-30-minutes-venice.htm" target="_blank" rel="noopener">En ligne (~150 €)</a></span><span class="date">mardi 23</span></label>
+  <label class="c"><input type="checkbox" id="t-gugg"><span class="t"><b>Peggy Guggenheim</b> ou Accademia, mercredi 24 à 10h30, créneau en ligne<small>guggenheim-venice.it</small><br><a class="resa" href="https://ticket.guggenheim-venice.it/en/" target="_blank" rel="noopener">Guggenheim</a> <a class="resa" href="https://gallerieaccademia.eventim-inhouse.de/webshop/webticket/timeslot" target="_blank" rel="noopener">Accademia</a></span><span class="date">avant 17 fév.</span></label>
+  <label class="c"><input type="checkbox" id="t-atvo"><span class="t"><b>Bus ATVO</b> A/R : en ligne (webticketing.atvo.it) ou au distributeur de l'aéroport<br><a class="resa" href="https://webticketing.atvo.it/" target="_blank" rel="noopener">Billets ATVO</a></span><span class="date">avant 22 fév.</span></label>
+  <label class="c"><input type="checkbox" id="t-rolling"><span class="t"><b>Vaporetto</b> : pas de pass à acheter, tout se fait à pied. Si épuisés, billet simple à 9,50 € sur place. Pass 24 h (25 €) seulement si vous faites Murano et Burano.<br><a class="resa" href="https://www.veneziaunica.it/en/buy-tickets/public-transport-in-venice" target="_blank" rel="noopener">Billets vaporetto</a></span><span class="date">sur place</span></label>
+  <label class="c"><input type="checkbox" id="t-maree"><span class="t"><b>La veille</b> : regarder la météo et la marée (acqua alta) sur comune.venezia.it/maree<br><a class="resa" href="https://www.comune.venezia.it/maree" target="_blank" rel="noopener">Voir les marées</a></span><span class="date">21 fév.</span></label>
 </div>
 
 <!-- ============ MANGER ============ -->
@@ -281,7 +283,7 @@
 <div class="carte">
   <h3 style="margin-top:0">Sur le pouce</h3>
   <ul class="l">
-    <li><b>Dal Moro's</b> · Castello · pâtes fraîches à emporter dans une boîte. <span class="prix">~10 €</span></li>
+    <li><b>Dal Moro's</b> · Castello · pâtes fraîches à emporter dans une boîte, fermé le mardi. <span class="prix">~10 €</span></li>
     <li><b>Antico Forno</b> · Rialto · pizza à la part. <span class="prix">3-5 €</span></li>
     <li><b>Pizzeria Ae Oche</b> · Santa Croce, sur le chemin de l'hôtel · grandes pizzas, pas chères. <span class="prix">10-15 €</span></li>
     <li><b>Bar Tiziano</b> · Cannaregio · tramezzini (sandwichs vénitiens). <span class="prix">2-4 €</span></li>
@@ -421,8 +423,21 @@
     ['tiziano', 'Bar Tiziano', 'tramezzini', 'manger', 45.43903, 12.33707, 3542, L2 + 'arrêt Rialto (~20 min), puis 4 min à pied.'],
     ['alla_scala', 'Trattoria alla Scala', 'cuisine vénitienne', 'manger', 45.43607, 12.33811, 3555, L2 + 'arrêt Rialto (~20 min), puis 8 min à pied.'],
     ['florian', 'Caffè Florian', 'le café historique de la place', 'manger', 45.4336, 12.33828, 3584, L2 + 'arrêt San Marco Giardinetti (~35 min), puis 3 min à pied.'],
-    ['dal_moros', "Dal Moro's", 'pâtes à emporter', 'manger', 45.43619, 12.33979, 3797, L2 + 'arrêt Rialto (~20 min), puis 10 min à pied.'],
+    ['dal_moros', "Dal Moro's", 'pâtes à emporter, fermé le mardi', 'manger', 45.43619, 12.33979, 3797, L2 + 'arrêt Rialto (~20 min), puis 10 min à pied.'],
   ];
+  // liens officiels de réservation (vérifiés le 30/11/2026) : [url, note]
+  const RESA = {
+    doges: ['https://muve.vivaticket.it/en/tour/palazzo-ducale/2478', 'Billetterie officielle MUVE (30 € au lieu de 35 € si acheté plus d\'un mois avant). Itinéraires secrets : <a href="https://muve.vivaticket.it/en/tour/itinerari-segreti/566" target="_blank" rel="noopener">réserver ici</a>.'],
+    san_marco: ['https://tickets.basilicasanmarco.it/it/negozio', 'Site officiel : Basilique (billet nominatif, créneau horaire) et <a href="https://tickets.basilicasanmarco.it/en/product/tickets/bell-tower/2524/9691" target="_blank" rel="noopener">Campanile</a> (15 €, ascenseur) se réservent séparément.'],
+    guggenheim: ['https://ticket.guggenheim-venice.it/en/', 'Site officiel, avec créneau horaire. 17 € (9 € étudiant de moins de 26 ans).'],
+    accademia: ['https://gallerieaccademia.eventim-inhouse.de/webshop/webticket/timeslot', 'Billetterie officielle, avec créneau horaire. Fermé le lundi.'],
+    bovolo: ['https://www.veneziaunica.it/en/buy-tickets/other-monuments-and-historic-buildings', 'Vendu par Venezia Unica (officiel). Attention : le site « scalabovolo.org » est un faux.'],
+    frari: ['https://www.basilicadeifrari.it/biglietto-di-ingresso/', 'Page officielle (achat en ligne 9,50 €, ou 8 € sur place).'],
+    murano: ['https://muve.vivaticket.it/eng/tour/museo-del-vetro/571', 'Musée du verre : billetterie officielle MUVE.'],
+    fenice: ['https://module.thefork.com/en_GB/module/282763-c667c/80671-654', 'Réservation par TheFork, ou au <a href="tel:+390415223856">+39 041 522 3856</a>. Dire « niente pesce » pour Mathis.'],
+    alla_scala: ['https://www.trattoriaallascala.it/', 'Site officiel, bouton « Prenota un tavolo ».'],
+    giglio: ['https://www.invenicetoday.com/en/Venice-Tours/gondola-tours/private-gondola-ride-30-minutes-venice.htm', 'Pas de réservation officielle des gondoles. Ce lien est une plateforme privée (~150 € à heure fixe). Sinon : 90 € en liquide directement auprès d\'un gondolier de la station.'],
+  };
   const GROUPES = { pres: 'Autour de l\'hôtel · moins de 32 min à pied', visite: 'Visites et balades', iles: 'Îles · en bateau seulement', manger: 'Manger et boire' };
   const minutes = m => Math.round(m / 75); // 4,5 km/h
   const km = m => (m / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' km';
@@ -443,7 +458,9 @@
           // à pied par défaut ; le bateau n'apparaît qu'en mode « épuisés », sauf pour les îles (bateau obligatoire)
           (auto ? '<p' + (m ? ' class="bateau"' : '') + '><b>' + (m ? 'Si épuisés :' : 'En bateau :') + '</b> ' + auto + '</p>' : '') +
           '<div class="btns">' + (m ? '<a class="pied" href="' + lien(l, 'walking') + '">À pied</a>' : '') +
-          (autre ? '<a class="bus' + (m ? ' bateau' : '') + '" href="' + lien(l, 'transit') + '">' + (m ? 'Autrement' : 'En bateau') + '</a>' : '') + '</div></div></details>';
+          (autre ? '<a class="bus' + (m ? ' bateau' : '') + '" href="' + lien(l, 'transit') + '">' + (m ? 'Autrement' : 'En bateau') + '</a>' : '') + '</div>' +
+          (RESA[id] ? '<div class="btns"><a class="resa" href="' + RESA[id][0] + '" target="_blank" rel="noopener">Réserver en ligne</a></div><p class="note">' + RESA[id][1] + '</p>' : '') +
+          '</div></details>';
       }
     }
     document.getElementById('lieux').innerHTML = html;
