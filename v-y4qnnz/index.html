@@ -65,6 +65,25 @@
   .total span { font-size: 14px; }
   .date { font: 700 12px "Space Mono", monospace; color: #fff; background: var(--rose); padding: 3px 6px; border-radius: 5px; white-space: nowrap; }
   .phrase { font-family: Caveat, cursive; font-size: 24px; color: var(--sarcelle); line-height: 1.15; }
+  a.lieu { color: inherit; text-decoration: underline dotted var(--rose) 2px; text-underline-offset: 3px; }
+  /* Y aller */
+  .depart { display: flex; gap: 6px; margin: 4px 4px 10px; }
+  .depart button { flex: 1; font: 700 13px "Space Mono", monospace; padding: 10px 6px; border: 2px solid var(--encre); border-radius: 12px; background: #fff; color: var(--encre); }
+  .depart button[aria-pressed=true] { background: var(--encre); color: var(--creme); }
+  details.y { background: #fff; border: 2px solid var(--encre); border-radius: 14px; margin: 8px 0; scroll-margin-top: 64px; }
+  details.y[open] { box-shadow: 4px 4px 0 var(--turquoise); }
+  details.y summary { list-style: none; cursor: pointer; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  details.y summary::-webkit-details-marker { display: none; }
+  details.y summary b { font-size: 17px; }
+  details.y summary small { display: block; font-size: 13px; color: #55607a; font-weight: 400; }
+  details.y summary .d { font: 700 12px/1.3 "Space Mono", monospace; text-align: right; white-space: nowrap; color: var(--sarcelle); }
+  details.y .in { padding: 0 14px 14px; font-size: 15px; }
+  details.y .in p { margin-top: 8px; }
+  .btns { display: flex; gap: 8px; margin-top: 10px; }
+  .btns a { flex: 1; text-align: center; text-decoration: none; font: 700 13px "Space Mono", monospace; padding: 12px 6px; border-radius: 12px; color: #fff; }
+  .btns a.pied { background: var(--sarcelle); }
+  .btns a.bus { background: var(--lilas); }
+  h3.g { font-size: 22px; margin: 22px 4px 4px; }
   footer { text-align: center; font: 600 22px Caveat, cursive; padding: 30px 0 50px; color: var(--rose); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -77,7 +96,7 @@
 </header>
 
 <nav>
-  <a href="#programme">Programme</a><a href="#budget">Budget</a><a href="#reserver">À réserver</a><a href="#manger">Manger</a><a href="#pratique">Pratique</a>
+  <a href="#programme">Programme</a><a href="#y-aller">Y aller</a><a href="#budget">Budget</a><a href="#reserver">À réserver</a><a href="#manger">Manger</a><a href="#pratique">Pratique</a>
 </nav>
 
 <main>
@@ -87,16 +106,21 @@
 
 <div class="carte alerte">
   <p><b>Bon à savoir.</b> Le Carnaval 2027 se termine le 9 février : on arrive 2 semaines après. Moins de monde, prix normaux, et pas de taxe d'accès à payer en février.</p>
-  <p class="note" style="margin-top:6px">L'hôtel est sur l'île du Tronchetto, au bout ouest de Venise. Le People Mover (petit métro) va à Piazzale Roma en 3 min.</p>
+  <p class="note" style="margin-top:6px">L'hôtel est sur l'île du Tronchetto, au bout ouest de Venise. Le People Mover (petit métro) va à Piazzale Roma en 3 min. Les noms soulignés sont cliquables : ils ouvrent le trajet depuis l'hôtel.</p>
+</div>
+
+<div class="carte alerte">
+  <p><b>Bagages.</b> Sur easyJet, vous n'avez droit qu'à <b>un petit sac sous le siège chacun (45 × 36 × 20 cm)</b>, pas de valise cabine. Soit vous voyagez léger, soit vous ajoutez une valise cabine sur easyJet avant le départ (moins cher en avance).</p>
+  <p style="margin-top:6px"><b>Hôtel.</b> Rien n'est payé : on règle <b>315,84 €</b> sur place (taxe de séjour comprise). Annulation gratuite jusqu'au 14 février.</p>
 </div>
 
 <div class="carte jour">
   <div class="tete" style="background:var(--rose)"><b>J1 · Lundi 22</b><span>arrivée<br>15h10 Marco Polo</span></div>
   <div class="corps">
-    <div class="r"><div class="h">15h10</div><div><p>Atterrissage. Bagages, puis sortie et <b>bus ATVO « Venezia Express »</b>, arrêt C, direction Piazzale Roma (20 min, ~12 € par personne).</p></div></div>
-    <div class="r"><div class="h">16h15</div><div><p>Piazzale Roma, puis <b>People Mover</b> jusqu'à Tronchetto (3 min, 1,50 €). L'hôtel est à côté de l'arrêt.</p><p class="note">Check-in, on pose les valises.</p></div></div>
-    <div class="r"><div class="h">17h15</div><div><p>People Mover, puis balade à pied de Piazzale Roma au <b>pont du Rialto</b> par Santa Croce et San Polo (~30 min). Le soleil se couche vers 17h55 : on arrive sur le Grand Canal à l'heure bleue.</p></div></div>
-    <div class="r"><div class="h">18h30</div><div><p>Premier spritz et cicchetti dans un <b>bacaro</b> près du Rialto (Cantina Do Spade, ouvert le soir).</p></div></div>
+    <div class="r"><div class="h">15h10</div><div><p>Atterrissage (easyJet EJU4555). Pas de bagage en soute, donc on sort direct : <b>bus ATVO « Venezia Express »</b>, arrêt C, direction Piazzale Roma (20 min, ~12 € par personne). Détails dans <a href="#aeroport">Aéroport → Hôtel</a>.</p></div></div>
+    <div class="r"><div class="h">16h00</div><div><p>Piazzale Roma, puis <b>People Mover</b> jusqu'à Tronchetto (3 min, 1,50 €), puis 7 min à pied jusqu'à l'hôtel.</p><p class="note">Check-in vers 16h15. L'hôtel a validé une arrivée entre 15h et 16h : un petit retard ne pose pas de problème.</p></div></div>
+    <div class="r"><div class="h">17h00</div><div><p>People Mover, puis balade à pied de Piazzale Roma au <a class="lieu" href="#y-rialto">pont du Rialto</a> par Santa Croce et San Polo (~25 min). Le soleil se couche vers 17h55 : on arrive sur le Grand Canal à l'heure bleue.</p></div></div>
+    <div class="r"><div class="h">18h30</div><div><p>Premier spritz et cicchetti dans un <b>bacaro</b> près du Rialto (<a class="lieu" href="#y-do_spade">Cantina Do Spade</a>, ouverte le soir).</p></div></div>
     <div class="r"><div class="h">20h00</div><div><p>Dîner simple : pizza ou trattoria (voir <a href="#manger">Manger</a>).</p></div></div>
     <div class="r"><div class="h">Retour</div><div><p>Vaporetto <b>ligne 2</b> Rialto → Tronchetto, ou à pied jusqu'à Piazzale Roma puis People Mover (dernier départ vers 22h50).</p></div></div>
     <p class="note" style="margin-top:6px"><span class="ferme">fermé lundi</span> Accademia, marché aux poissons, musée de la dentelle de Burano.</p>
@@ -107,11 +131,11 @@
   <div class="tete" style="background:var(--sarcelle)"><b>J2 · Mardi 23</b><span>San Marco<br>et Castello</span></div>
   <div class="corps">
     <div class="r"><div class="h">8h30</div><div><p>Petit-déj à l'hôtel, puis vaporetto <b>ligne 2</b> Tronchetto → San Marco (~40 min, la plus belle façon de découvrir le Grand Canal).</p></div></div>
-    <div class="r"><div class="h">9h15</div><div><p><b>Palais des Doges</b> (1h30-2h, 35 €, 30 € si acheté plus d'un mois avant). Le pont des Soupirs se voit de l'intérieur. Musée Correr inclus.</p><p><span class="opt">option</span> Itinéraires secrets : visite guidée des prisons et passages cachés (~20-26 €, places limitées).</p></div></div>
-    <div class="r"><div class="h">11h30</div><div><p><b>Basilique Saint-Marc</b>, sur le créneau réservé (10 €). <span class="opt">option</span> Pala d'Oro (+10 €) ou billet complet avec la <b>terrasse des chevaux</b> au-dessus de la place (30 €).</p></div></div>
-    <div class="r"><div class="h">13h00</div><div><p>Midi rapide : tramezzini, cicchetti ou pasta à emporter chez Dal Moro's (Castello).</p></div></div>
-    <div class="r"><div class="h">14h30</div><div><p>Balade : <b>Scala Contarini del Bovolo</b> (escalier en colimaçon, ~10 €), puis <b>Libreria Acqua Alta</b> (gratuit : les livres dans des gondoles, le chat).</p><p><span class="opt">option</span> <b>Campanile</b> de Saint-Marc (15 €), la vue d'en haut sur toute la ville.</p></div></div>
-    <div class="r"><div class="h">16h45</div><div><p>Coucher de soleil : vaporetto ligne 2 de San Zaccaria à <b>San Giorgio Maggiore</b> (en face). Clocher avec vue sur la place Saint-Marc (~8 €), moins de monde que le Campanile.</p></div></div>
+    <div class="r"><div class="h">9h15</div><div><p><a class="lieu" href="#y-doges"><b>Palais des Doges</b></a> (1h30-2h, 35 €, 30 € si acheté plus d'un mois avant). Le pont des Soupirs se voit de l'intérieur. Musée Correr inclus.</p><p><span class="opt">option</span> Itinéraires secrets : visite guidée des prisons et passages cachés (~20-26 €, places limitées).</p></div></div>
+    <div class="r"><div class="h">11h30</div><div><p><a class="lieu" href="#y-san_marco"><b>Basilique Saint-Marc</b></a>, sur le créneau réservé (10 €). <span class="opt">option</span> Pala d'Oro (+10 €) ou billet complet avec la <b>terrasse des chevaux</b> au-dessus de la place (30 €).</p></div></div>
+    <div class="r"><div class="h">13h00</div><div><p>Midi rapide : tramezzini, cicchetti ou pasta à emporter chez <a class="lieu" href="#y-dal_moros">Dal Moro's</a> (Castello).</p></div></div>
+    <div class="r"><div class="h">14h30</div><div><p>Balade : <a class="lieu" href="#y-bovolo"><b>Scala Contarini del Bovolo</b></a> (escalier en colimaçon, ~10 €), puis <a class="lieu" href="#y-acqua_alta"><b>Libreria Acqua Alta</b></a> (gratuit : les livres dans des gondoles, le chat).</p><p><span class="opt">option</span> <b>Campanile</b> de Saint-Marc (15 €), la vue d'en haut sur toute la ville.</p></div></div>
+    <div class="r"><div class="h">16h45</div><div><p>Coucher de soleil : vaporetto ligne 2 de San Zaccaria à <a class="lieu" href="#y-san_giorgio"><b>San Giorgio Maggiore</b></a> (en face). Clocher avec vue sur la place Saint-Marc (~8 €), moins de monde que le Campanile.</p></div></div>
     <div class="r"><div class="h">19h30</div><div><p>Dîner dans le quartier Castello, au calme, loin de la place.</p></div></div>
     <p class="note" style="margin-top:6px"><span class="ferme">fermé mardi</span> Peggy Guggenheim, Punta della Dogana.</p>
   </div>
@@ -120,11 +144,11 @@
 <div class="carte jour">
   <div class="tete" style="background:var(--lilas)"><b>J3 · Mercredi 24</b><span>Rialto, Dorsoduro<br>soirée spéciale</span></div>
   <div class="corps">
-    <div class="r"><div class="h">9h00</div><div><p><b>Marché du Rialto</b> le matin (fruits, légumes, ambiance). Café au comptoir avec les Vénitiens.</p></div></div>
-    <div class="r"><div class="h">10h30</div><div><p>Traversée en <b>traghetto</b> (gondole des Vénitiens, 2 €, debout comme eux), puis un musée au choix :</p><p>· <b>Peggy Guggenheim</b> (17 €) : art moderne, terrasse sur le Grand Canal, expo sur le verre en ce moment.<br>· ou <b>Gallerie dell'Accademia</b> (15 €) : grands peintres vénitiens.</p></div></div>
-    <div class="r"><div class="h">13h00</div><div><p>Midi : pizza ou cicchetti, puis gelato sur les <b>Zattere</b> au soleil (Nico, ou Il Doge à Campo Santa Margherita).</p></div></div>
-    <div class="r"><div class="h">14h30</div><div><p>Balade dans Dorsoduro : <b>Squero di San Trovaso</b> (atelier où l'on fabrique les gondoles), Santa Maria della Salute (gratuit), pointe de la Dogana.</p><p><span class="opt">option</span> À la place : demi-journée à <b>Murano</b> (verre soufflé, 10 min de vaporetto depuis Fondamente Nove) et <b>Burano</b> (maisons colorées, +40 min).</p></div></div>
-    <div class="r"><div class="h">17h30</div><div><p>Apéro à <b>Campo Santa Margherita</b> (le spritz le moins cher de Venise).</p></div></div>
+    <div class="r"><div class="h">9h00</div><div><p><a class="lieu" href="#y-mercato_rialto"><b>Marché du Rialto</b></a> le matin (fruits, légumes, ambiance). Café au comptoir avec les Vénitiens.</p></div></div>
+    <div class="r"><div class="h">10h30</div><div><p>Traversée en <b>traghetto</b> (gondole des Vénitiens, 2 €, debout comme eux), puis un musée au choix :</p><p>· <a class="lieu" href="#y-guggenheim"><b>Peggy Guggenheim</b></a> (17 €) : art moderne, terrasse sur le Grand Canal, expo sur le verre en ce moment.<br>· ou <a class="lieu" href="#y-accademia"><b>Gallerie dell'Accademia</b></a> (15 €) : grands peintres vénitiens.</p></div></div>
+    <div class="r"><div class="h">13h00</div><div><p>Midi : pizza ou cicchetti, puis gelato sur les <b>Zattere</b> au soleil (<a class="lieu" href="#y-nico">Nico</a>, ou <a class="lieu" href="#y-il_doge">Il Doge</a> près de Campo Santa Margherita).</p></div></div>
+    <div class="r"><div class="h">14h30</div><div><p>Balade dans Dorsoduro : <a class="lieu" href="#y-squero"><b>Squero di San Trovaso</b></a> (atelier où l'on fabrique les gondoles), <a class="lieu" href="#y-salute">Santa Maria della Salute</a> (gratuit), pointe de la Dogana.</p><p><span class="opt">option</span> À la place : demi-journée à <a class="lieu" href="#y-murano"><b>Murano</b></a> (verre soufflé, 10 min de vaporetto depuis Fondamente Nove) et <a class="lieu" href="#y-burano"><b>Burano</b></a> (maisons colorées, +40 min).</p></div></div>
+    <div class="r"><div class="h">17h30</div><div><p>Apéro à <a class="lieu" href="#y-santa_margherita"><b>Campo Santa Margherita</b></a> (le spritz le moins cher de Venise).</p></div></div>
     <div class="r"><div class="h">18h30</div><div><p><span class="opt">option</span> <b>Balade en gondole</b> de nuit (~100 € les 30 min pour la gondole, pas par personne). Le soir, c'est le plus beau moment.</p></div></div>
     <div class="r"><div class="h">20h00</div><div><p><b>Dîner spécial</b> réservé (voir <a href="#manger">Manger</a>).</p></div></div>
   </div>
@@ -133,20 +157,45 @@
 <div class="carte jour">
   <div class="tete" style="background:var(--corail)"><b>J4 · Jeudi 25</b><span>départ<br>vol 18h30</span></div>
   <div class="corps">
-    <div class="r"><div class="h">9h00</div><div><p>Petit-déj, check-out. <b>On laisse les valises à la réception</b> (à demander la veille).</p></div></div>
-    <div class="r"><div class="h">10h00</div><div><p>Cannaregio, le quartier des Vénitiens : <b>Ghetto</b>, fondamenta della Misericordia et degli Ormesini, Strada Nova, Ca' d'Oro.</p></div></div>
-    <div class="r"><div class="h">12h30</div><div><p>Dernier repas : cicchetti au bord du canal (Al Timon) ou tramezzini, dernier gelato.</p></div></div>
-    <div class="r"><div class="h">15h00</div><div><p>Retour à pied jusqu'à Piazzale Roma (~25 min), puis People Mover jusqu'à l'hôtel. On récupère les valises.</p></div></div>
-    <div class="r"><div class="h">15h45</div><div><p><b>Départ de l'hôtel</b> : People Mover, puis bus ATVO à Piazzale Roma (20-25 min).</p></div></div>
-    <div class="r"><div class="h">16h30</div><div><p>Aéroport Marco Polo, 2 h avant le vol. Décollage à <b>18h30</b>.</p></div></div>
+    <div class="r"><div class="h">9h00</div><div><p>Petit-déj, puis on libère la chambre (avant 11h). <b>On laisse les sacs à la réception</b> (à demander la veille).</p></div></div>
+    <div class="r"><div class="h">10h00</div><div><p>Cannaregio, le quartier des Vénitiens : <a class="lieu" href="#y-ghetto"><b>Ghetto</b></a>, <a class="lieu" href="#y-misericordia">fondamenta della Misericordia</a> et degli Ormesini, Strada Nova, <a class="lieu" href="#y-ca_doro">Ca' d'Oro</a>.</p></div></div>
+    <div class="r"><div class="h">12h30</div><div><p>Dernier repas : cicchetti au bord du canal (<a class="lieu" href="#y-timon">Al Timon</a>) ou tramezzini (<a class="lieu" href="#y-tiziano">Bar Tiziano</a>), dernier gelato.</p></div></div>
+    <div class="r"><div class="h">15h00</div><div><p>Retour à pied jusqu'à Piazzale Roma (~15 min depuis le Ghetto), puis People Mover jusqu'à l'hôtel. On récupère les sacs.</p></div></div>
+    <div class="r"><div class="h">15h45</div><div><p><b>Départ de l'hôtel</b> : 7 min à pied, People Mover, puis bus ATVO à Piazzale Roma (20-25 min).</p></div></div>
+    <div class="r"><div class="h">16h30</div><div><p>Aéroport Marco Polo, terminal des départs. Le vol EJU4554 décolle à <b>18h30</b> (enregistrement en ligne, pas de bagage à déposer).</p></div></div>
   </div>
 </div>
 
+<!-- ============ Y ALLER ============ -->
+<h2 id="y-aller">Y aller<small>touche un lieu, puis « à pied » ou « autrement »</small></h2>
+
+<div class="carte" id="aeroport">
+  <h3 style="margin-top:0">Aéroport → Hôtel (lundi 22)</h3>
+  <ul class="l">
+    <li><b>Bus ATVO + People Mover</b> (le plus simple) : sortie 3, arrêt C, bus « Venezia Express » jusqu'à Piazzale Roma (20 min, toutes les 15-30 min). Puis People Mover jusqu'à Tronchetto (3 min) et 7 min à pied. <span class="prix">~45 min · 13,50 €/pers.</span></li>
+    <li><b>Taxi</b> (voiture, pas bateau) jusqu'à la porte de l'hôtel : le Tronchetto est accessible en voiture. <span class="prix">~25 min · 45-65 € à 2</span></li>
+    <li><b>Bateau Alilaguna</b> : joli mais long (plus d'1 h) et il ne s'arrête pas au Tronchetto. À éviter avec les sacs.</li>
+  </ul>
+  <div class="btns"><a class="bus" href="https://www.google.com/maps/dir/?api=1&amp;origin=Aeroporto+di+Venezia+Marco+Polo&amp;destination=45.44105,12.30414&amp;travelmode=transit">Itinéraire bus</a><a class="pied" style="background:var(--corail)" href="https://www.google.com/maps/dir/?api=1&amp;origin=Aeroporto+di+Venezia+Marco+Polo&amp;destination=45.44105,12.30414&amp;travelmode=driving">En taxi</a></div>
+  <h3>Hôtel → Aéroport (jeudi 25)</h3>
+  <p>Partir à <b>15h45</b> : 7 min à pied, People Mover jusqu'à Piazzale Roma, puis bus ATVO (arrêt devant le People Mover). Arrivée vers 16h30 pour le vol de 18h30.</p>
+  <div class="btns"><a class="bus" href="https://www.google.com/maps/dir/?api=1&amp;origin=45.44105,12.30414&amp;destination=Aeroporto+di+Venezia+Marco+Polo&amp;travelmode=transit">Itinéraire bus</a></div>
+</div>
+
+<p class="note" style="margin:16px 4px 6px">Le bouton ouvre Google Maps avec le trajet en direct. Les distances sont les vraies distances à pied depuis l'hôtel (ponts compris), à ~4,5 km/h. À Venise, à pied c'est souvent plus rapide que le bateau.</p>
+<div class="depart" role="group" aria-label="Point de départ">
+  <button type="button" data-o="hotel" aria-pressed="true">Depuis l'hôtel</button>
+  <button type="button" data-o="ici" aria-pressed="false">Depuis où je suis</button>
+</div>
+<div id="lieux"></div>
+
 <!-- ============ BUDGET ============ -->
 <h2 id="budget">Budget<small>pour 2 personnes · coche ce que tu veux garder</small></h2>
-<p class="note" style="margin:0 4px">Le total se calcule tout seul et tes choix restent enregistrés sur ce téléphone. Les prix sont ceux de 2026, à revérifier au moment de réserver. Train, vol et hôtel sont déjà payés et ne sont pas comptés.</p>
+<p class="note" style="margin:0 4px">Le total se calcule tout seul et tes choix restent enregistrés sur ce téléphone. Les prix sont ceux de 2026, à revérifier au moment de réserver. Train et vol sont déjà payés et ne sont pas comptés. L'hôtel, lui, se paie sur place.</p>
 
 <div class="carte" id="choix">
+  <h3>Hôtel</h3>
+  <label class="c"><input type="checkbox" id="b-hotel" data-prix="294.84" checked><span class="t">B&amp;B HOTEL Venezia Laguna, 3 nuits, chambre vue mer, petit-déj inclus<small>à payer à l'hôtel</small></span><span class="prix">294,84 €</span></label>
   <h3>Transports</h3>
   <label class="c"><input type="checkbox" id="b-atvo" data-prix="40" checked><span class="t">Bus ATVO aéroport ↔ Piazzale Roma, aller-retour<small>20 € A/R par personne</small></span><span class="prix">40 €</span></label>
   <label class="c"><input type="checkbox" id="b-pm" data-prix="18" checked><span class="t">People Mover, ~6 trajets chacun<small>1,50 € le trajet, pas compris dans le pass</small></span><span class="prix">18 €</span></label>
@@ -184,7 +233,9 @@
 <!-- ============ À RÉSERVER ============ -->
 <h2 id="reserver">À réserver<small>coche quand c'est fait</small></h2>
 <div class="carte" id="taches">
-  <label class="c"><input type="checkbox" id="t-hotel"><span class="t"><b>Vérifier la réservation d'hôtel</b> : adresse Isola Nova del Tronchetto 16, heure du check-in, horaires du petit-déj. Demander à laisser les valises le 25.<small>+39 041 0988129 · venezia@hotelbb.com</small></span><span class="date">maintenant</span></label>
+  <label class="c"><input type="checkbox" id="t-valise"><span class="t"><b>Valise cabine easyJet</b> (si besoin) : vous n'avez qu'un petit sac sous le siège chacun (45 × 36 × 20 cm).<small>Moins cher si c'est ajouté tôt</small></span><span class="date">au plus tôt</span></label>
+  <label class="c"><input type="checkbox" id="t-hotel" checked><span class="t"><b>Hôtel</b> : réservé sur Booking, arrivée 15h-16h validée, à payer sur place. Demander à laisser les sacs le 25 après 11h.<small>Annulation gratuite jusqu'au 14 février 23h59</small></span><span class="date">fait</span></label>
+  <label class="c"><input type="checkbox" id="t-checkin"><span class="t"><b>Enregistrement en ligne easyJet</b>, aller et retour (ouvre 30 jours avant), cartes d'embarquement dans l'appli</span><span class="date">dès le 23 janv.</span></label>
   <label class="c"><input type="checkbox" id="t-ceam"><span class="t"><b>Carte européenne d'assurance maladie</b> (gratuite, sur ameli.fr), une pour chacun<small>Délai d'envoi d'environ 2 semaines</small></span><span class="date">avant 1er fév.</span></label>
   <label class="c"><input type="checkbox" id="t-doges"><span class="t"><b>Palais des Doges</b> en ligne (30 € au lieu de 35 €), pour le mardi 23 à 9h15<small>palazzoducale.visitmuve.it</small></span><span class="date">avant 22 janv.</span></label>
   <label class="c"><input type="checkbox" id="t-secrets"><span class="t"><b>Itinéraires secrets</b> si vous les voulez (peu de places)</span><span class="date">avant 22 janv.</span></label>
@@ -257,8 +308,9 @@
 
 <div class="carte">
   <h3 style="margin-top:0">Hôtel</h3>
-  <p><b>B&amp;B HOTEL Venezia Laguna</b><br>Isola Nova del Tronchetto 16, 30135 Venezia<br><a href="tel:+390410988129">+39 041 0988129</a> · <a href="https://maps.google.com/?q=B%26B+HOTEL+Venezia+Laguna+Tronchetto">ouvrir dans Maps</a></p>
-  <p class="note" style="margin-top:6px">À côté de l'arrêt Tronchetto du People Mover et du vaporetto ligne 2. À pied jusqu'à Piazzale Roma : 15-20 min.</p>
+  <p><b>B&amp;B HOTEL Venezia Laguna</b><br>Isola Nova del Tronchetto 16, 30135 Venezia<br><a href="tel:+390410988129">+39 041 0988129</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=45.44105,12.30414">ouvrir dans Maps</a></p>
+  <p style="margin-top:6px">Chambre lit king-size vue mer · petit-déj inclus<br>Arrivée à partir de 15h (validée 15h-16h) · départ de 7h30 à 11h<br>À payer sur place : <b>315,84 €</b> (carte ou espèces), avec pièce d'identité et carte bancaire au check-in.</p>
+  <p class="note" style="margin-top:6px">L'hôtel est à 7 min à pied du People Mover (arrêt Tronchetto) et à 23 min à pied de Piazzale Roma.</p>
 </div>
 
 <div class="carte">
@@ -311,8 +363,95 @@
       if (c.dataset.prix && c.checked) total += +c.dataset.prix;
       if (c.closest('#taches')) c.parentElement.classList.toggle('fait', c.checked);
     });
-    totalEl.textContent = total + ' €';
+    totalEl.textContent = total.toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' €';
   }
+
+  // ---- Y aller : distances à pied réelles depuis l'hôtel (OSM, calculées le 30/11/2026) ----
+  const HOTEL = '45.44105,12.30414', PR = 1688; // mètres hôtel → Piazzale Roma
+  const L2 = 'Vaporetto ligne 2 depuis l\'arrêt Tronchetto (7 min à pied de l\'hôtel), ';
+  // [id, nom, précision, groupe, lat, lon, mètres à pied (null = bateau seulement), autrement ('pm' = People Mover puis à pied)]
+  const LIEUX = [
+    ['pm_tronchetto', 'People Mover (arrêt Tronchetto)', 'le petit métro vers Piazzale Roma', 'pres', 45.44206, 12.30823, 488, ''],
+    ['costituzione', 'Ponte della Costituzione', 'le pont moderne en verre de Calatrava', 'pres', 45.43864, 12.31922, 1655, 'pm'],
+    ['piazzale_roma', 'Piazzale Roma', 'bus, taxis, départ du vaporetto ligne 1', 'pres', 45.43801, 12.31885, 1688, 'pm'],
+    ['papadopoli', 'Giardini Papadopoli', 'petit parc au bord du Grand Canal', 'pres', 45.43847, 12.32069, 1840, 'pm'],
+    ['ferrovia', 'Gare Santa Lucia', 'les marches face au Grand Canal', 'pres', 45.44108, 12.32103, 2010, 'pm'],
+    ['scalzi', 'Église des Scalzi', 'baroque, à côté de la gare (gratuit)', 'pres', 45.44148, 12.32202, 2037, 'pm'],
+    ['santa_margherita', 'Campo Santa Margherita', 'la place des étudiants, apéro pas cher', 'pres', 45.43429, 12.32371, 2270, 'pm'],
+    ['frari', 'Basilique des Frari', 'Titien, gothique (~5 €)', 'pres', 45.43687, 12.32623, 2313, 'pm'],
+    ['san_rocco', 'Scuola Grande di San Rocco', 'plafonds du Tintoret (~10 €)', 'pres', 45.43654, 12.32527, 2322, 'pm'],
+    ['giacomo_orio', "Campo San Giacomo dall'Orio", 'place calme et locale', 'pres', 45.44004, 12.32776, 2523, 'pm'],
+    ['ghetto', 'Ghetto', 'Cannaregio, le plus ancien ghetto', 'visite', 45.44533, 12.32689, 2717, 'People Mover, puis vaporetto ligne 1 ou 2 de Piazzale Roma à San Marcuola (~10 min), puis 5 min à pied.'],
+    ['misericordia', 'Fondamenta della Misericordia', 'canal, bars, ambiance du soir', 'visite', 45.44437, 12.33237, 3061, 'People Mover, puis vaporetto ligne 1 de Piazzale Roma à San Marcuola ou Ca\' d\'Oro (~12 min), puis 5-8 min à pied.'],
+    ['squero', 'Squero di San Trovaso', 'atelier de gondoles', 'visite', 45.43034, 12.32602, 2824, L2 + 'sens Giudecca, arrêt Zattere (~15 min), puis 3 min à pied.'],
+    ['accademia', "Gallerie dell'Accademia", 'peinture vénitienne (fermé lundi)', 'visite', 45.43137, 12.32809, 2889, L2 + 'sens Grand Canal, arrêt Accademia (~25 min).'],
+    ['mercato_rialto', 'Marché du Rialto', 'le matin, lun-sam', 'visite', 45.43964, 12.33452, 3214, L2 + 'sens Grand Canal, arrêt Rialto (~20 min), puis 3 min à pied. Ou ligne 1, arrêt Rialto Mercato.'],
+    ['bovolo', 'Scala Contarini del Bovolo', 'escalier en colimaçon', 'visite', 45.43481, 12.33455, 3246, L2 + 'arrêt Rialto (~20 min), puis 8 min à pied.'],
+    ['guggenheim', 'Peggy Guggenheim', 'art moderne (fermé mardi)', 'visite', 45.4308, 12.33154, 3265, L2 + 'sens Grand Canal, arrêt Accademia (~25 min), puis 5 min à pied.'],
+    ['ca_doro', "Ca' d'Oro", 'palais gothique sur le Grand Canal', 'visite', 45.44088, 12.33385, 3280, 'People Mover, puis vaporetto ligne 1 de Piazzale Roma à Ca\' d\'Oro (~15 min).'],
+    ['rialto', 'Pont du Rialto', 'le pont le plus célèbre', 'visite', 45.43807, 12.33565, 3294, L2 + 'sens Grand Canal, arrêt Rialto (~20 min).'],
+    ['salute', 'Santa Maria della Salute', 'la grande coupole (gratuit)', 'visite', 45.43057, 12.33473, 3517, 'People Mover, puis vaporetto ligne 1 de Piazzale Roma à Salute (~30 min).'],
+    ['san_marco', 'Place Saint-Marc · Basilique · Campanile', 'le cœur de Venise', 'visite', 45.43426, 12.33867, 3590, L2 + 'sens Grand Canal, arrêt San Marco Giardinetti (~35 min).'],
+    ['acqua_alta', 'Libreria Acqua Alta', 'livres dans des gondoles', 'visite', 45.43806, 12.34227, 3932, L2 + 'sens Giudecca, arrêt San Zaccaria (~30 min), puis 8 min à pied.'],
+    ['fondamente_nove', 'Fondamente Nove', 'départ des bateaux pour Murano et Burano', 'visite', 45.443, 12.34063, 3961, 'People Mover, puis vaporetto 4.1 ou 4.2 de Piazzale Roma à Fondamente Nove (~25 min).'],
+    ['doges', 'Palais des Doges', 'et le pont des Soupirs', 'visite', 45.43421, 12.34059, 3986, L2 + 'sens Giudecca, arrêt San Zaccaria (~30 min), juste devant.'],
+    ['san_giorgio', 'San Giorgio Maggiore', 'île en face de Saint-Marc, clocher', 'iles', 45.4294, 12.3435, null, L2 + 'sens Giudecca, arrêt San Giorgio (~25 min).'],
+    ['murano', 'Murano', 'le verre soufflé', 'iles', 45.4535, 12.3518, null, 'People Mover, puis vaporetto 4.1 ou 4.2 de Piazzale Roma à Murano (~40 min). Ou à pied jusqu\'à Fondamente Nove (53 min), puis 10 min de bateau.'],
+    ['burano', 'Burano', 'les maisons colorées', 'iles', 45.4855, 12.4172, null, 'Aller à Fondamente Nove (voir plus haut), puis ligne 12 (~40 min). Compter ~1h15 depuis l\'hôtel.'],
+    ['il_doge', 'Gelateria Il Doge', 'gelato, pas cher', 'manger', 45.43386, 12.32409, 2345, 'pm'],
+    ['ae_oche', 'Pizzeria Ae Oche', 'pizzas, sur le chemin du retour', 'manger', 45.4394, 12.32789, 2549, 'pm'],
+    ['timon', 'Al Timon', 'bacaro, viandes grillées', 'manger', 45.44556, 12.32844, 2822, 'People Mover, puis vaporetto ligne 1 ou 2 de Piazzale Roma à San Marcuola (~10 min), puis 6 min à pied.'],
+    ['schiavi', 'Cantine del Vino già Schiavi', 'bacaro, crostini', 'manger', 45.4309, 12.32667, 2835, L2 + 'sens Giudecca, arrêt Zattere (~15 min), puis 3 min à pied.'],
+    ['nico', 'Gelateria Nico', 'gelato sur les Zattere', 'manger', 45.42961, 12.32614, 2941, L2 + 'sens Giudecca, arrêt Zattere (~15 min), juste à côté.'],
+    ['al_squero', 'Osteria Al Squero', 'cicchetti face aux gondoles', 'manger', 45.43009, 12.32618, 2944, L2 + 'sens Giudecca, arrêt Zattere (~15 min), puis 2 min à pied.'],
+    ['antico_forno', 'Antico Forno', 'pizza à la part', 'manger', 45.43817, 12.33353, 3058, L2 + 'arrêt Rialto (~20 min), puis 4 min à pied.'],
+    ['do_spade', 'Cantina Do Spade', 'bacaro, ouvert le soir', 'manger', 45.43918, 12.33339, 3089, L2 + 'arrêt Rialto (~20 min), puis 5 min à pied.'],
+    ['do_mori', 'Cantina Do Mori', 'bacaro historique', 'manger', 45.43896, 12.33396, 3142, L2 + 'arrêt Rialto (~20 min), puis 4 min à pied.'],
+    ['fenice', 'Taverna La Fenice', 'dîner spécial, à côté de l\'opéra', 'manger', 45.43371, 12.33386, 3154, L2 + 'arrêt Accademia (~25 min), puis 10 min à pied.'],
+    ['all_arco', "All'Arco", 'bacaro, le midi', 'manger', 45.43887, 12.33405, 3157, L2 + 'arrêt Rialto (~20 min), puis 4 min à pied.'],
+    ['suso', 'Gelatoteca Suso', 'gelato, près du Rialto', 'manger', 45.43772, 12.33741, 3464, L2 + 'arrêt Rialto (~20 min), puis 4 min à pied.'],
+    ['tiziano', 'Bar Tiziano', 'tramezzini', 'manger', 45.43903, 12.33707, 3542, L2 + 'arrêt Rialto (~20 min), puis 4 min à pied.'],
+    ['alla_scala', 'Trattoria alla Scala', 'cuisine vénitienne', 'manger', 45.43607, 12.33811, 3555, L2 + 'arrêt Rialto (~20 min), puis 8 min à pied.'],
+    ['florian', 'Caffè Florian', 'le café historique de la place', 'manger', 45.4336, 12.33828, 3584, L2 + 'arrêt San Marco Giardinetti (~35 min), puis 3 min à pied.'],
+    ['dal_moros', "Dal Moro's", 'pâtes à emporter', 'manger', 45.43619, 12.33979, 3797, L2 + 'arrêt Rialto (~20 min), puis 10 min à pied.'],
+  ];
+  const GROUPES = { pres: 'Autour de l\'hôtel · moins de 32 min à pied', visite: 'Visites et balades', iles: 'Îles · en bateau seulement', manger: 'Manger et boire' };
+  const minutes = m => Math.round(m / 75); // 4,5 km/h
+  const km = m => (m / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' km';
+  let origine = localStorage.getItem('venise-origine') || 'hotel';
+  const lien = (l, mode) => 'https://www.google.com/maps/dir/?api=1' + (origine === 'hotel' ? '&origin=' + HOTEL : '') +
+    '&destination=' + l[4] + ',' + l[5] + '&travelmode=' + mode;
+  function dessiner() {
+    let html = '';
+    for (const g in GROUPES) {
+      html += '<h3 class="g">' + GROUPES[g] + '</h3>';
+      for (const l of LIEUX.filter(x => x[3] === g)) {
+        const [id, nom, sous, , , , m, autre] = l;
+        const reste = Math.max(m - PR, 0), pm = 'People Mover jusqu\'à Piazzale Roma (7 min à pied jusqu\'à l\'arrêt + 3 min de trajet, 1,50 €)';
+        const auto = autre !== 'pm' ? autre : reste < 200 ? pm + ' : c\'est juste à la sortie.' : pm + ', puis ' + minutes(reste) + ' min à pied (' + km(reste) + ').';
+        html += '<details class="y" id="y-' + id + '"><summary><span><b>' + nom + '</b><small>' + sous + '</small></span><span class="d">' +
+          (m ? minutes(m) + ' min<br>' + km(m) : 'bateau') + '</span></summary><div class="in">' +
+          (m ? '<p><b>À pied :</b> ' + km(m) + ', environ ' + minutes(m) + ' min depuis l\'hôtel.</p>' : '') +
+          (auto ? '<p><b>Autrement :</b> ' + auto + '</p>' : '') +
+          '<div class="btns">' + (m ? '<a class="pied" href="' + lien(l, 'walking') + '">À pied</a>' : '') +
+          (autre ? '<a class="bus" href="' + lien(l, 'transit') + '">Autrement</a>' : '') + '</div></div></details>';
+      }
+    }
+    document.getElementById('lieux').innerHTML = html;
+    document.querySelectorAll('.depart button').forEach(b => b.setAttribute('aria-pressed', b.dataset.o === origine));
+  }
+  document.querySelectorAll('.depart button').forEach(b => b.addEventListener('click', () => {
+    origine = b.dataset.o; localStorage.setItem('venise-origine', origine);
+    const ouverts = [...document.querySelectorAll('details.y[open]')].map(d => d.id);
+    dessiner(); ouverts.forEach(id => document.getElementById(id).open = true);
+  }));
+  dessiner();
+  // un lieu souligné dans le programme ouvre sa fiche
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#y-"]');
+    const d = a && document.querySelector(a.hash);
+    if (d && d.tagName === 'DETAILS') d.open = true;
+  });
   cases.forEach(c => {
     if (c.id in memo) c.checked = memo[c.id];
     c.addEventListener('change', () => { memo[c.id] = c.checked; localStorage.setItem('venise-choix', JSON.stringify(memo)); maj(); });
