@@ -98,6 +98,14 @@
   .galerie figcaption small a { color: inherit; }
   .btns a.photos { background: var(--encre); }
   h3.g { font-size: 22px; margin: 22px 4px 4px; }
+  details.eco { margin-top: 12px; border: 2px dashed var(--olive); border-radius: 12px; background: #f3f6e8; }
+  details.eco summary { cursor: pointer; padding: 10px 12px; font: 700 13px "Space Mono", monospace; color: var(--olive); }
+  details.eco summary span { float: right; color: var(--encre); }
+  details.eco ul { margin: 0; padding: 0 12px 10px 28px; font-size: 15px; }
+  details.eco li { margin-top: 6px; }
+  .formules { display: flex; gap: 8px; margin: 12px 0 0; }
+  .formules button { flex: 1; font: 700 13px/1.3 "Space Mono", monospace; padding: 10px 6px; border: 2px solid var(--encre); border-radius: 12px; background: #fff; color: var(--encre); }
+  .formules button b { display: block; font-size: 17px; color: var(--rose); }
   footer { text-align: center; font: 600 22px Caveat, cursive; padding: 30px 0 50px; color: var(--rose); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -142,6 +150,7 @@
     <div class="r"><div class="h">20h00</div><div><p>Dîner simple : pizza ou trattoria (voir <a href="#manger">Manger</a>).</p></div></div>
     <div class="r"><div class="h">Retour</div><div><p>À pied, environ 45 min (les ruelles sont éclairées et calmes le soir).</p><p class="note bateau">Si épuisés : vaporetto ligne 2 du Rialto à Tronchetto (~20 min, 9,50 € chacun).</p></div></div>
     <p class="note" style="margin-top:6px"><span class="ferme">fermé lundi</span> Accademia, marché aux poissons, musée de la dentelle de Burano.</p>
+    <details class="eco"><summary>Version moins chère <span>≈ 65 € de moins</span></summary><ul><li><b>Roissy</b> : petit-déj apporté de la maison (sandwichs, viennoiseries) au lieu de ~30 € de prix d'aéroport. Les gourdes vides passent la sécurité.</li><li><b>Dîner</b> : pizza à la part chez <a class="lieu" href="#y-antico_forno">Antico Forno</a> ou cicchetti debout au bacaro, environ 25 € à deux au lieu de 50 €.</li><li><b>Eau</b> : gourde remplie aux fontaines publiques (potable et gratuite).</li></ul><p class="note" style="margin-top:6px">Tous les jours : café <b>au comptoir</b> (~1,50 €, contre 6 € assis place Saint-Marc), spritz à Campo Santa Margherita (3-5 €), eau des fontaines, pique-nique seulement dans les jardins (pas sur les ponts ni les quais).</p></details>
   </div>
 </div>
 
@@ -160,6 +169,7 @@
     <div class="r"><div class="h">19h00</div><div><p><b>Concert Vivaldi : <i>Les Quatre Saisons</i></b> par I Virtuosi Italiani (1h10). Environ 40-50 € par personne.</p><p class="note">Pas de toilettes dans l'église : y passer avant. Il peut faire chaud à l'intérieur, prévoir des couches à enlever.</p></div></div>
     <div class="r"><div class="h">20h30</div><div><p>Dîner à la <a class="lieu" href="#y-alla_scala"><b>Trattoria alla Scala</b></a>, à 10 min à pied (réservé). Puis retour à pied (~47 min).</p><p class="note bateau">Si épuisés : vaporetto ligne 2 de San Marco ou du Rialto jusqu'à Tronchetto (9,50 €).</p></div></div>
     <p class="note" style="margin-top:6px"><span class="ferme">fermé mardi</span> Peggy Guggenheim, Punta della Dogana.</p>
+    <details class="eco"><summary>Version moins chère <span>≈ 120 € de moins</span></summary><ul><li><b>Palais des Doges</b> : acheté en ligne plus d'un mois avant, 30 € au lieu de 35 € chacun (déjà prévu).</li><li><b>Scala Bovolo</b> : on voit l'escalier depuis la petite cour sans payer, le billet ne sert qu'à monter (−20 €).</li><li><b>Midi</b> : tramezzini au comptoir, 2-4 € pièce.</li><li><b>Concert</b> : Interpreti Veneziani à San Vidal (~30 € chacun, vers 20h30-21h) au lieu de la Pietà (~45 €). Dîner alors avant le concert.</li><li><b>Dîner</b> : tournée des bacari (cicchetti + un verre de vin à 1-2,50 €), environ 35 € à deux au lieu de 90 €.</li></ul></details>
   </div>
 </div>
 
@@ -174,6 +184,7 @@
     <div class="r"><div class="h">18h00</div><div><p>À pied jusqu'à la station de gondoles <a class="lieu" href="#y-giglio"><b>Santa Maria del Giglio</b></a> (13 min) en passant par le <b>pont de l'Accademia</b> : la dernière lueur du jour sur le Grand Canal.</p></div></div>
     <div class="r"><div class="h">18h20</div><div><p><b>Gondole rien qu'à deux, 30 min, de nuit.</b> Il fait déjà nuit (coucher du soleil à 17h55), mais en partant avant 19h on paie le <b>tarif de jour, 90 €</b> au lieu de 110 € (prix officiel pour la gondole entière). Grand Canal puis petits canaux autour de la Fenice.</p><p class="note">Le gondolier fournit une couverture, mais prévoyez bonnet et gants : il fera 2-4 °C sur l'eau.</p></div></div>
     <div class="r"><div class="h">19h15</div><div><p><b>Dîner à la <a class="lieu" href="#y-fenice">Taverna La Fenice</a></b>, à 5 min à pied de la gondole, à côté de l'opéra. Cadre romantique et carte riche en viande, comme le filet de bœuf au Barolo : parfait sans poisson. Compter 120-150 € à deux.</p><p class="note">Retour à pied à l'hôtel : ~42 min.</p><p class="note bateau">Si épuisés : vaporetto ligne 1 de Santa Maria del Giglio à Piazzale Roma, puis People Mover (ou ligne 2 depuis Accademia jusqu'à Tronchetto).</p></div></div>
+    <details class="eco"><summary>Version moins chère <span>≈ 115 € de moins</span></summary><ul><li><b>Musée</b> : si vous avez entre 18 et 25 ans, l'Accademia coûte <b>2 €</b> chacun. Si vous êtes étudiants de moins de 26 ans, le Guggenheim coûte 9 €.</li><li><b>Midi</b> : pizza à la part, puis gelato sur les Zattere.</li><li><b>Gondole</b> : on la garde, c'est déjà le tarif le plus bas (90 € avant 19h). En version mini, le traghetto à 2 € fait aussi un petit tour en gondole.</li><li><b>Dîner</b> : cicchetti au bord du canal chez <a class="lieu" href="#y-al_squero">Al Squero</a> ou aux <a class="lieu" href="#y-schiavi">Schiavi</a> (~40 € à deux) au lieu de la Taverna La Fenice (~135 €). Romantique quand même : la vue sur l'atelier de gondoles.</li></ul></details>
   </div>
 </div>
 
@@ -188,6 +199,7 @@
     <div class="r"><div class="h">16h30</div><div><p>Aéroport Marco Polo, terminal des départs. Le vol EJU4554 décolle à <b>18h30</b> (enregistrement en ligne, pas de bagage à déposer).</p></div></div>
     <div class="r"><div class="h">20h25</div><div><p>Atterrissage à Roissy, terminal 2D. Dîner rapide à l'aéroport, puis 10 min à pied jusqu'à la gare TGV.</p></div></div>
     <div class="r"><div class="h">22h07</div><div><p><b>Train OUIGO</b> Aéroport CDG 2 → Tourcoing. Environ 1h40 de marge après l'atterrissage. En cas de gros retard du vol, le billet OUIGO s'échange en ligne jusqu'à 30 min avant le départ (frais).</p></div></div>
+    <details class="eco"><summary>Version moins chère <span>≈ 40 € de moins</span></summary><ul><li><b>Midi</b> : tramezzini chez <a class="lieu" href="#y-tiziano">Bar Tiziano</a> (~15 € à deux).</li><li><b>Dîner du retour</b> : sandwichs achetés dans un supermarché près de Piazzale Roma avant de partir, au lieu de prix d'aéroport à Roissy.</li></ul></details>
   </div>
 </div>
 
@@ -218,6 +230,8 @@
 <h2 id="budget">Budget<small>pour 2 personnes · coche ce que tu veux garder</small></h2>
 <p class="note" style="margin:0 4px">Le total se calcule tout seul et tes choix restent enregistrés sur ce téléphone. Les prix sont ceux de 2026, à revérifier au moment de réserver. Train et vol sont déjà payés et ne sont pas comptés. L'hôtel, lui, se paie sur place.</p>
 
+<div class="formules"><button type="button" data-f="confort">Version confort<b id="tot-confort"></b></button><button type="button" data-f="eco">Version petit budget<b id="tot-eco"></b></button></div>
+<p class="note" style="margin:6px 4px 0">Un bouton coche d'un coup toutes les lignes de la version. Tu peux ensuite ajuster à la main.</p>
 <div class="carte" id="choix">
   <h3>Hôtel</h3>
   <label class="c"><input type="checkbox" id="b-hotel" data-prix="294.84" checked><span class="t">B&amp;B HOTEL Venezia Laguna, 3 nuits, chambre vue mer, petit-déj inclus<small>à payer à l'hôtel</small></span><span class="prix">294,84 €</span></label>
@@ -254,6 +268,16 @@
   <label class="c"><input type="checkbox" id="b-extra" data-prix="80" checked><span class="t">Gelati, cafés, spritz en plus, eau<small>~20 € par jour</small></span><span class="prix">80 €</span></label>
   <label class="c"><input type="checkbox" id="b-souv" data-prix="50"><span class="t">Souvenirs<small>masque, verre de Murano… <a href="#souvenirs">voir les photos</a></small></span><span class="prix">50 €</span></label>
 
+  <h3>Version petit budget (remplace les repas et le concert)</h3>
+  <label class="c"><input type="checkbox" id="e-roissy" data-prix="15"><span class="t">Roissy : repas apportés ou achetés au supermarché<small>au lieu de 55 €</small></span><span class="prix">15 €</span></label>
+  <label class="c"><input type="checkbox" id="e-m1" data-prix="25"><span class="t">J1 soir : pizza à la part ou cicchetti debout<small>au lieu de 50 €</small></span><span class="prix">25 €</span></label>
+  <label class="c"><input type="checkbox" id="e-m2" data-prix="20"><span class="t">J2 midi : tramezzini au comptoir<small>au lieu de 30 €</small></span><span class="prix">20 €</span></label>
+  <label class="c"><input type="checkbox" id="e-vivaldi" data-prix="60"><span class="t">J2 : concert Interpreti Veneziani à San Vidal<small>~30 € chacun, au lieu de 90 € à la Pietà</small></span><span class="prix">60 €</span></label>
+  <label class="c"><input type="checkbox" id="e-m3" data-prix="35"><span class="t">J2 soir : tournée des bacari<small>au lieu de 90 €</small></span><span class="prix">35 €</span></label>
+  <label class="c"><input type="checkbox" id="e-m4" data-prix="20"><span class="t">J3 midi : pizza à la part<small>au lieu de 30 €</small></span><span class="prix">20 €</span></label>
+  <label class="c"><input type="checkbox" id="e-m5" data-prix="40"><span class="t">J3 soir : cicchetti au bord du canal (Al Squero, Schiavi)<small>au lieu de 135 €</small></span><span class="prix">40 €</span></label>
+  <label class="c"><input type="checkbox" id="e-m6" data-prix="15"><span class="t">J4 midi : tramezzini<small>au lieu de 30 €</small></span><span class="prix">15 €</span></label>
+  <label class="c"><input type="checkbox" id="e-extra" data-prix="40"><span class="t">Gelati, cafés au comptoir, spritz à 3 €, eau des fontaines<small>~10 € par jour, au lieu de 80 €</small></span><span class="prix">40 €</span></label>
   <div class="total"><span>Total choisi<br>pour vous 2</span><b id="total">0 €</b></div>
 </div>
 
@@ -558,6 +582,19 @@
     c.addEventListener('change', () => { memo[c.id] = c.checked; localStorage.setItem('venise-choix', JSON.stringify(memo)); maj(); });
   });
   maj();
+  // formules : confort = cases cochées d'origine ; petit budget = l'essentiel + les lignes « e- » + la gondole
+  const budget = [...document.querySelectorAll('#choix input[data-prix]')];
+  const FORMULES = {
+    confort: budget.filter(c => c.defaultChecked).map(c => c.id),
+    eco: ['b-hotel', 'b-atvo', 'b-taxe', 'b-doges', 'b-basilique', 'b-gugg', 'b-gondole', 'b-traghetto',
+          ...budget.filter(c => c.id.startsWith('e-')).map(c => c.id)],
+  };
+  const somme = ids => budget.filter(c => ids.includes(c.id)).reduce((t, c) => t + +c.dataset.prix, 0).toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' €';
+  for (const f in FORMULES) document.getElementById('tot-' + f).textContent = somme(FORMULES[f]);
+  document.querySelectorAll('.formules button').forEach(b => b.addEventListener('click', () => {
+    budget.forEach(c => { c.checked = FORMULES[b.dataset.f].includes(c.id); memo[c.id] = c.checked; });
+    localStorage.setItem('venise-choix', JSON.stringify(memo)); maj();
+  }));
 </script>
 </body>
 </html>
