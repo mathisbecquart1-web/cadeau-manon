@@ -98,15 +98,22 @@
   .galerie figcaption small a { color: inherit; }
   .btns a.photos { background: var(--encre); }
   h3.g { font-size: 22px; margin: 22px 4px 4px; }
-  p.secret { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #eef7f7; border: 2px solid var(--turquoise); font-size: 15px; }
-  details.eco { margin-top: 12px; border: 2px dashed var(--olive); border-radius: 12px; background: #f3f6e8; }
-  details.eco summary { cursor: pointer; padding: 10px 12px; font: 700 13px "Space Mono", monospace; color: var(--olive); }
-  details.eco summary span { float: right; color: var(--encre); }
-  details.eco ul { margin: 0; padding: 0 12px 10px 28px; font-size: 15px; }
-  details.eco li { margin-top: 6px; }
   .formules { display: flex; gap: 8px; margin: 12px 0 0; }
   .formules button { flex: 1; font: 700 13px/1.3 "Space Mono", monospace; padding: 10px 6px; border: 2px solid var(--encre); border-radius: 12px; background: #fff; color: var(--encre); }
   .formules button b { display: block; font-size: 17px; color: var(--rose); }
+  .item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px dashed #d9cdb6; }
+  .item:last-child { border-bottom: 0; }
+  .item input { flex: none; width: 22px; height: 22px; margin-top: 2px; accent-color: var(--sarcelle); }
+  .item .t { flex: 1; font-size: 16px; }
+  .item .t small { display: block; font-size: 13px; color: #55607a; }
+  .item .tag { display: inline-block; font: 700 10px/1 "Space Mono", monospace; background: var(--corail); color: #fff; padding: 3px 5px; border-radius: 4px; margin-left: 4px; vertical-align: 2px; }
+  .item.fait .t { text-decoration: line-through; opacity: .55; }
+  button.etoile { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--encre); background: #fff; color: var(--encre); font-size: 20px; line-height: 1; }
+  button.etoile[aria-pressed=true] { background: var(--jaune); }
+  .jourbox { background: #fff8e1; }
+  .jourbox ol { margin: 0 0 8px 20px; font-size: 16px; }
+  .jourbox li { padding: 4px 0; }
+  #vider { font: 700 13px "Space Mono", monospace; padding: 10px 12px; border: 2px solid var(--encre); border-radius: 12px; background: #fff; color: var(--encre); }
   footer { text-align: center; font: 600 22px Caveat, cursive; padding: 30px 0 50px; color: var(--rose); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -119,18 +126,18 @@
 </header>
 
 <nav>
-  <a href="#programme">Programme</a><a href="#y-aller">Y aller</a><a href="#g-secrets">Coins secrets</a><a href="#budget">Budget</a><a href="#reserver">À réserver</a><a href="#manger">Manger</a><a href="#pratique">Pratique</a>
+  <a href="#fixe">Fixé</a><a href="#envies">Envies</a><a href="#y-aller">Y aller</a><a href="#g-secrets">Coins secrets</a><a href="#budget">Budget</a><a href="#reserver">À réserver</a><a href="#manger">Manger</a><a href="#pratique">Pratique</a>
   <button type="button" id="epuise" aria-pressed="false" title="Afficher les bateaux et le People Mover">épuisés ?</button>
 </nav>
 
 <main>
 
-<!-- ============ PROGRAMME ============ -->
-<h2 id="programme">Programme<small>2-3 choses par jour, le reste on flâne</small></h2>
+<!-- ============ FIXÉ ============ -->
+<h2 id="fixe">Ce qui est fixé<small>le reste, on le choisit chaque matin</small></h2>
 
 <div class="carte alerte">
   <p><b>Bon à savoir.</b> Le Carnaval 2027 se termine le 9 février : on arrive 2 semaines après. Moins de monde, prix normaux, et pas de taxe d'accès à payer en février.</p>
-  <p class="note" style="margin-top:6px">L'hôtel est sur l'île du Tronchetto, au bout ouest de Venise, à 23 min à pied de Piazzale Roma. <b>Tout le séjour est prévu à pied.</b> Si vous êtes épuisés, le bouton « épuisés ? » en haut affiche les bateaux et le People Mover. Les noms soulignés sont cliquables : ils ouvrent le trajet depuis l'hôtel.</p>
+  <p class="note" style="margin-top:6px">L'hôtel est sur l'île du Tronchetto, au bout ouest de Venise, à 23 min à pied de Piazzale Roma. <b>Tout se fait à pied.</b> Si vous êtes épuisés, le bouton « épuisés ? » en haut affiche les bateaux et le People Mover. Les noms soulignés sont cliquables : ils ouvrent le trajet depuis l'hôtel.</p>
 </div>
 
 <div class="carte alerte">
@@ -139,73 +146,66 @@
 </div>
 
 <div class="carte jour">
-  <div class="tete" style="background:var(--rose)"><b>J1 · Lundi 22</b><span>arrivée<br>15h10 Marco Polo</span></div>
+  <div class="tete" style="background:var(--rose)"><b>Lundi 22 · l'aller</b><span>arrivée<br>15h10 Marco Polo</span></div>
   <div class="corps">
-    <div class="r"><div class="h">6h03</div><div><p><b>Train OUIGO</b> Tourcoing → Aéroport CDG 2 (déjà payé). Billets envoyés par mail 4 jours avant, à montrer sur le téléphone avec la carte d'identité. L'accès au train ferme 5 min avant le départ.</p></div></div>
-    <div class="r"><div class="h">~8h00</div><div><p>Arrivée à Roissy, gare TGV du terminal 2 : il reste environ 5 h avant le vol. Petit-déj, puis contrôle de sécurité au <b>terminal 2D</b>, cartes d'embarquement easyJet dans l'appli.</p></div></div>
-    <div class="r"><div class="h">13h30</div><div><p>Décollage, vol easyJet EJU4555 (places 14A et 14B).</p></div></div>
-    <div class="r"><div class="h">15h10</div><div><p>Atterrissage (easyJet EJU4555). Pas de bagage en soute, donc on sort direct : <b>bus ATVO « Venezia Express »</b>, arrêt C, direction Piazzale Roma (20 min, ~12 € par personne). Détails dans <a href="#aeroport">Aéroport → Hôtel</a>.</p></div></div>
-    <div class="r"><div class="h">16h00</div><div><p>Piazzale Roma, puis <b>23 min à pied</b> jusqu'à l'hôtel (on longe le parking, puis le pont vers le Tronchetto).</p><p class="note bateau">Si épuisés : People Mover jusqu'à Tronchetto (3 min, 1,50 €), puis 7 min à pied.</p><p class="note">Check-in vers 16h30. L'hôtel a validé une arrivée entre 15h et 16h : un petit retard ne pose pas de problème.</p></div></div>
-    <div class="r"><div class="h">17h00</div><div><p>Balade à pied de l'hôtel jusqu'au <a class="lieu" href="#y-rialto">pont du Rialto</a> par Piazzale Roma, Santa Croce et San Polo (44 min, 3,3 km). Le soleil se couche vers 17h55 : on arrive sur le Grand Canal à l'heure bleue.</p></div></div>
-    <div class="r"><div class="h">18h30</div><div><p>Premier spritz et cicchetti dans un <b>bacaro</b> près du Rialto (<a class="lieu" href="#y-do_spade">Cantina Do Spade</a>, ouverte le soir).</p></div></div>
-    <div class="r"><div class="h">20h00</div><div><p>Dîner simple : pizza ou trattoria (voir <a href="#manger">Manger</a>).</p></div></div>
-    <div class="r"><div class="h">Retour</div><div><p>À pied, environ 45 min (les ruelles sont éclairées et calmes le soir).</p><p class="note bateau">Si épuisés : vaporetto ligne 2 du Rialto à Tronchetto (~20 min, 9,50 € chacun).</p></div></div>
-    <p class="note" style="margin-top:6px"><span class="ferme">fermé lundi</span> Accademia, marché aux poissons, musée de la dentelle de Burano.</p>
-    <p class="secret"><b>Coins secrets du jour</b> · Sur le chemin du Rialto : <a class="lieu" href="#y-tolentini">les Tolentini</a>, <a class="lieu" href="#y-rio_marin">Rio Marin</a> et <a class="lieu" href="#y-zan_degola">Campo San Zan Degolà</a>, tous dans l'ambiance de l'heure bleue.</p>
-    <details class="eco"><summary>Version moins chère <span>≈ 65 € de moins</span></summary><ul><li><b>Roissy</b> : petit-déj apporté de la maison (sandwichs, viennoiseries) au lieu de ~30 € de prix d'aéroport. Les gourdes vides passent la sécurité.</li><li><b>Dîner</b> : pizza à la part chez <a class="lieu" href="#y-antico_forno">Antico Forno</a> ou cicchetti debout au bacaro, environ 25 € à deux au lieu de 50 €.</li><li><b>Eau</b> : gourde remplie aux fontaines publiques (potable et gratuite).</li></ul><p class="note" style="margin-top:6px">Tous les jours : café <b>au comptoir</b> (~1,50 €, contre 6 € assis place Saint-Marc), spritz à Campo Santa Margherita (3-5 €), eau des fontaines, pique-nique seulement dans les jardins (pas sur les ponts ni les quais).</p></details>
+    <div class="r"><div class="h">6h03</div><div><p><b>Train OUIGO</b> Tourcoing → Aéroport CDG 2 (déjà payé). Billets envoyés par mail 4 jours avant, à montrer sur le téléphone avec la carte d'identité. L'accès au train ferme 5 min avant.</p></div></div>
+    <div class="r"><div class="h">~8h00</div><div><p>Roissy, gare TGV du terminal 2 : environ 5 h avant le vol. Petit-déj, puis sécurité au <b>terminal 2D</b>, cartes d'embarquement dans l'appli easyJet.</p></div></div>
+    <div class="r"><div class="h">13h30</div><div><p>Décollage, easyJet EJU4555 (places 14A et 14B).</p></div></div>
+    <div class="r"><div class="h">15h10</div><div><p>Atterrissage. Pas de bagage en soute : sortie 3, arrêt C, <b>bus ATVO « Venezia Express »</b> jusqu'à Piazzale Roma (20 min, ~12 € chacun). Détails dans <a href="#aeroport">Aéroport → Hôtel</a>.</p></div></div>
+    <div class="r"><div class="h">16h00</div><div><p>Piazzale Roma, puis <b>23 min à pied</b> jusqu'à l'hôtel.</p><p class="note bateau">Si épuisés : People Mover jusqu'à Tronchetto (3 min, 1,50 €), puis 7 min à pied.</p><p class="note">Check-in vers 16h30 (arrivée 15h-16h validée par l'hôtel : un petit retard ne pose pas de problème).</p></div></div>
+    <div class="r"><div class="h">Le soir</div><div><p>Libre : on pioche dans les <a href="#envies">envies</a>. Le soleil se couche vers 17h55.</p></div></div>
   </div>
 </div>
 
 <div class="carte jour">
-  <div class="tete" style="background:var(--sarcelle)"><b>J2 · Mardi 23</b><span>San Marco<br>concert Vivaldi</span></div>
+  <div class="tete" style="background:var(--lilas)"><b>Mercredi 24 · notre soirée</b><span>gondole<br>puis dîner</span></div>
   <div class="corps">
-    <div class="r"><div class="h">8h15</div><div><p>Petit-déj, puis à pied jusqu'à la place Saint-Marc (48 min, 3,6 km) par Piazzale Roma, le Rialto et les Mercerie : Venise encore vide le matin.</p><p class="note bateau">Si épuisés : vaporetto ligne 2 Tronchetto → San Marco (~35 min, 9,50 €), la plus belle vue sur le Grand Canal.</p></div></div>
-    <div class="r"><div class="h">9h15</div><div><p><a class="lieu" href="#y-doges"><b>Palais des Doges</b></a> (1h30-2h, 35 €, 30 € si acheté plus d'un mois avant). Le pont des Soupirs se voit de l'intérieur. Musée Correr inclus.</p><p><span class="opt">option</span> Itinéraires secrets : visite guidée des prisons et passages cachés (~20-26 €, places limitées).</p></div></div>
-    <div class="r"><div class="h">11h30</div><div><p><a class="lieu" href="#y-san_marco"><b>Basilique Saint-Marc</b></a>, sur le créneau réservé (10 €). Épaules et genoux couverts, et <b>pas de sac à dos</b> : consigne gratuite à l'Ateneo San Basso, juste à gauche de la Basilique. <span class="opt">option</span> Pala d'Oro (+10 €) ou billet complet avec la <b>terrasse des chevaux</b> au-dessus de la place (30 €).</p></div></div>
-    <div class="r"><div class="h">13h00</div><div><p>Midi rapide : tramezzini ou cicchetti près de Saint-Marc (Dal Moro's, les pâtes à emporter, est fermé le mardi).</p></div></div>
-    <div class="r"><div class="h">14h30</div><div><p>Balade : <a class="lieu" href="#y-bovolo"><b>Scala Contarini del Bovolo</b></a> (escalier en colimaçon, ~10 €), puis <a class="lieu" href="#y-acqua_alta"><b>Libreria Acqua Alta</b></a> (gratuit : les livres dans des gondoles, le chat).</p><p><span class="opt">option</span> <b>Campanile</b> de Saint-Marc (15 €), la vue d'en haut sur toute la ville.</p></div></div>
-    <div class="r"><div class="h">15h45</div><div><p>En passant (5 min du Bovolo) : station de gondoles <a class="lieu" href="#y-giglio"><b>Santa Maria del Giglio</b></a>. On fixe avec un gondolier la balade de <b>mercredi 18h20</b> (90 € en liquide).</p></div></div>
-    <div class="r"><div class="h">16h45</div><div><p>Coucher de soleil sur la <b>Riva degli Schiavoni</b>, face à l'île de San Giorgio, ou sur le pont de l'Accademia (gratuit).</p><p><span class="opt">option</span> <a class="lieu" href="#y-san_giorgio"><b>San Giorgio Maggiore</b></a> : en bateau seulement (ligne 2 depuis San Zaccaria, 9,50 € par trajet), clocher avec vue sur Saint-Marc (~8 €).</p></div></div>
-    <div class="r"><div class="h">17h30</div><div><p>Petit apéro ou chocolat chaud près de San Zaccaria, à côté de l'église.</p></div></div>
-    <div class="r"><div class="h">18h30</div><div><p>Entrée à l'<a class="lieu" href="#y-pieta"><b>église de la Pietà</b></a>, l'église de Vivaldi sur la Riva degli Schiavoni (ouverture 30 min avant).</p></div></div>
-    <div class="r"><div class="h">19h00</div><div><p><b>Concert Vivaldi : <i>Les Quatre Saisons</i></b> par I Virtuosi Italiani (1h10). Environ 40-50 € par personne.</p><p class="note">Pas de toilettes dans l'église : y passer avant. Il peut faire chaud à l'intérieur, prévoir des couches à enlever.</p></div></div>
-    <div class="r"><div class="h">20h30</div><div><p>Dîner à la <a class="lieu" href="#y-alla_scala"><b>Trattoria alla Scala</b></a>, à 10 min à pied (réservé). Puis retour à pied (~47 min).</p><p class="note bateau">Si épuisés : vaporetto ligne 2 de San Marco ou du Rialto jusqu'à Tronchetto (9,50 €).</p></div></div>
-    <p class="note" style="margin-top:6px"><span class="ferme">fermé mardi</span> Peggy Guggenheim, Punta della Dogana.</p>
-    <p class="secret"><b>Coins secrets du jour</b> · Castello, la Venise des habitants : <a class="lieu" href="#y-bragora">San Giovanni in Bragora</a> (baptême de Vivaldi, à 2 min du concert), <a class="lieu" href="#y-greci">San Giorgio dei Greci</a>, <a class="lieu" href="#y-vigna">San Francesco della Vigna</a>, <a class="lieu" href="#y-arsenale">l'Arsenal</a>, <a class="lieu" href="#y-garibaldi">Via Garibaldi</a> et <a class="lieu" href="#y-pietro_castello">San Pietro di Castello</a>. À caser à la place du Bovolo ou de la librairie, si vous préférez le calme.</p>
-    <details class="eco"><summary>Version moins chère <span>≈ 120 € de moins</span></summary><ul><li><b>Palais des Doges</b> : acheté en ligne plus d'un mois avant, 30 € au lieu de 35 € chacun (déjà prévu).</li><li><b>Scala Bovolo</b> : on voit l'escalier depuis la petite cour sans payer, le billet ne sert qu'à monter (−20 €).</li><li><b>Midi</b> : tramezzini au comptoir, 2-4 € pièce.</li><li><b>Concert</b> : Interpreti Veneziani à San Vidal (~30 € chacun, vers 20h30-21h) au lieu de la Pietà (~45 €). Dîner alors avant le concert.</li><li><b>Dîner</b> : tournée des bacari (cicchetti + un verre de vin à 1-2,50 €), environ 35 € à deux au lieu de 90 €.</li></ul></details>
+    <div class="r"><div class="h">18h00</div><div><p>Rejoindre la station de gondoles <a class="lieu" href="#y-giglio"><b>Santa Maria del Giglio</b></a> en passant par le <b>pont de l'Accademia</b> : la dernière lueur du jour sur le Grand Canal.</p></div></div>
+    <div class="r"><div class="h">18h20</div><div><p><b>Gondole rien qu'à deux, 30 min, de nuit.</b> Il fait déjà nuit, mais en partant avant 19h on paie le <b>tarif de jour, 90 €</b> au lieu de 110 € (prix officiel pour la gondole entière, en liquide). Grand Canal puis petits canaux autour de la Fenice.</p><p class="note">Le gondolier fournit une couverture, mais prévoyez bonnet et gants : 2-4 °C sur l'eau. L'heure se fixe avec un gondolier à la station, lundi soir ou mardi.</p></div></div>
+    <div class="r"><div class="h">19h15</div><div><p><b>Dîner à la <a class="lieu" href="#y-fenice">Taverna La Fenice</a></b>, à 5 min à pied, à côté de l'opéra. Cadre romantique et carte riche en viande (filet de bœuf au Barolo) : parfait sans poisson. Compter 120-150 € à deux.</p><p class="note">Retour à pied à l'hôtel : ~42 min.</p><p class="note bateau">Si épuisés : vaporetto ligne 1 de Santa Maria del Giglio à Piazzale Roma, puis People Mover (ou ligne 2 depuis Accademia jusqu'à Tronchetto).</p></div></div>
   </div>
 </div>
 
 <div class="carte jour">
-  <div class="tete" style="background:var(--lilas)"><b>J3 · Mercredi 24</b><span>Rialto, Dorsoduro<br>soirée spéciale</span></div>
+  <div class="tete" style="background:var(--corail)"><b>Jeudi 25 · le retour</b><span>vol<br>18h30</span></div>
   <div class="corps">
-    <div class="r"><div class="h">9h00</div><div><p>Départ de l'hôtel à 8h15 (43 min à pied), <a class="lieu" href="#y-mercato_rialto"><b>marché du Rialto</b></a> le matin (fruits, légumes, ambiance). Café au comptoir avec les Vénitiens.</p></div></div>
-    <div class="r"><div class="h">10h30</div><div><p>À pied vers Dorsoduro par le pont de l'Accademia (~20 min), puis un musée au choix :</p><p>· <a class="lieu" href="#y-guggenheim"><b>Peggy Guggenheim</b></a> (17 €) : art moderne, terrasse sur le Grand Canal, expo sur le verre en ce moment.<br>· ou <a class="lieu" href="#y-accademia"><b>Gallerie dell'Accademia</b></a> (15 €) : grands peintres vénitiens.</p></div></div>
-    <div class="r"><div class="h">13h00</div><div><p>Midi : pizza ou cicchetti, puis gelato sur les <b>Zattere</b> au soleil (<a class="lieu" href="#y-nico">Nico</a>, ou <a class="lieu" href="#y-il_doge">Il Doge</a> près de Campo Santa Margherita).</p></div></div>
-    <div class="r"><div class="h">14h30</div><div><p>Balade dans Dorsoduro : <a class="lieu" href="#y-squero"><b>Squero di San Trovaso</b></a> (atelier où l'on fabrique les gondoles), <a class="lieu" href="#y-salute">Santa Maria della Salute</a> (gratuit), pointe de la Dogana.</p><p><span class="opt">option</span> À la place : demi-journée à <a class="lieu" href="#y-murano"><b>Murano</b></a> (verre soufflé, 10 min de vaporetto depuis Fondamente Nove) et <a class="lieu" href="#y-burano"><b>Burano</b></a> (maisons colorées, +40 min).</p></div></div>
-    <div class="r"><div class="h">17h30</div><div><p>Petit apéro à <a class="lieu" href="#y-santa_margherita"><b>Campo Santa Margherita</b></a> (spritz à 3-5 €), sans traîner.</p></div></div>
-    <div class="r"><div class="h">18h00</div><div><p>À pied jusqu'à la station de gondoles <a class="lieu" href="#y-giglio"><b>Santa Maria del Giglio</b></a> (13 min) en passant par le <b>pont de l'Accademia</b> : la dernière lueur du jour sur le Grand Canal.</p></div></div>
-    <div class="r"><div class="h">18h20</div><div><p><b>Gondole rien qu'à deux, 30 min, de nuit.</b> Il fait déjà nuit (coucher du soleil à 17h55), mais en partant avant 19h on paie le <b>tarif de jour, 90 €</b> au lieu de 110 € (prix officiel pour la gondole entière). Grand Canal puis petits canaux autour de la Fenice.</p><p class="note">Le gondolier fournit une couverture, mais prévoyez bonnet et gants : il fera 2-4 °C sur l'eau.</p></div></div>
-    <div class="r"><div class="h">19h15</div><div><p><b>Dîner à la <a class="lieu" href="#y-fenice">Taverna La Fenice</a></b>, à 5 min à pied de la gondole, à côté de l'opéra. Cadre romantique et carte riche en viande, comme le filet de bœuf au Barolo : parfait sans poisson. Compter 120-150 € à deux.</p><p class="note">Retour à pied à l'hôtel : ~42 min.</p><p class="note bateau">Si épuisés : vaporetto ligne 1 de Santa Maria del Giglio à Piazzale Roma, puis People Mover (ou ligne 2 depuis Accademia jusqu'à Tronchetto).</p></div></div>
-    <p class="secret"><b>Coins secrets du jour</b> · <a class="lieu" href="#y-milion">Corte del Milion</a> avant le marché, <a class="lieu" href="#y-sebastiano">San Sebastiano</a> et <a class="lieu" href="#y-mendicoli">San Nicolò dei Mendicoli</a> après le musée, et <a class="lieu" href="#y-giudecca">la Giudecca</a> en face des Zattere (bateau).</p>
-    <details class="eco"><summary>Version moins chère <span>≈ 115 € de moins</span></summary><ul><li><b>Musée</b> : si vous avez entre 18 et 25 ans, l'Accademia coûte <b>2 €</b> chacun. Si vous êtes étudiants de moins de 26 ans, le Guggenheim coûte 9 €.</li><li><b>Midi</b> : pizza à la part, puis gelato sur les Zattere.</li><li><b>Gondole</b> : on la garde, c'est déjà le tarif le plus bas (90 € avant 19h). En version mini, le traghetto à 2 € fait aussi un petit tour en gondole.</li><li><b>Dîner</b> : cicchetti au bord du canal chez <a class="lieu" href="#y-al_squero">Al Squero</a> ou aux <a class="lieu" href="#y-schiavi">Schiavi</a> (~40 € à deux) au lieu de la Taverna La Fenice (~135 €). Romantique quand même : la vue sur l'atelier de gondoles.</li></ul></details>
-  </div>
-</div>
-
-<div class="carte jour">
-  <div class="tete" style="background:var(--corail)"><b>J4 · Jeudi 25</b><span>départ<br>vol 18h30</span></div>
-  <div class="corps">
-    <div class="r"><div class="h">9h00</div><div><p>Petit-déj, puis on libère la chambre (avant 11h). <b>On laisse les sacs à la réception</b> (à demander la veille).</p></div></div>
-    <div class="r"><div class="h">10h00</div><div><p>Cannaregio, le quartier des Vénitiens : <a class="lieu" href="#y-ghetto"><b>Ghetto</b></a>, <a class="lieu" href="#y-misericordia">fondamenta della Misericordia</a> et degli Ormesini, Strada Nova, <a class="lieu" href="#y-ca_doro">Ca' d'Oro</a>.</p></div></div>
-    <div class="r"><div class="h">12h30</div><div><p>Dernier repas : cicchetti au bord du canal (<a class="lieu" href="#y-timon">Al Timon</a>) ou tramezzini (<a class="lieu" href="#y-tiziano">Bar Tiziano</a>), dernier gelato.</p></div></div>
-    <div class="r"><div class="h">14h50</div><div><p>Retour à pied à l'hôtel (~36 min depuis le Ghetto). On récupère les sacs.</p></div></div>
+    <div class="r"><div class="h">11h00</div><div><p>Au plus tard : on libère la chambre et on <b>laisse les sacs à la réception</b> (à demander la veille). Matinée et midi libres.</p></div></div>
     <div class="r"><div class="h">15h30</div><div><p><b>Départ de l'hôtel</b> : 23 min à pied jusqu'à Piazzale Roma, puis bus ATVO (20-25 min, 12 €).</p><p class="note bateau">Si épuisés : 7 min à pied + People Mover (1,50 €), départ 15h45.</p></div></div>
-    <div class="r"><div class="h">16h30</div><div><p>Aéroport Marco Polo, terminal des départs. Le vol EJU4554 décolle à <b>18h30</b> (enregistrement en ligne, pas de bagage à déposer).</p></div></div>
-    <div class="r"><div class="h">20h25</div><div><p>Atterrissage à Roissy, terminal 2D. Dîner rapide à l'aéroport, puis 10 min à pied jusqu'à la gare TGV.</p></div></div>
-    <div class="r"><div class="h">22h07</div><div><p><b>Train OUIGO</b> Aéroport CDG 2 → Tourcoing. Environ 1h40 de marge après l'atterrissage. En cas de gros retard du vol, le billet OUIGO s'échange en ligne jusqu'à 30 min avant le départ (frais).</p></div></div>
-    <p class="secret"><b>Coins secrets du jour</b> · Le nord de Cannaregio : <a class="lieu" href="#y-madonna_orto">Madonna dell'Orto</a>, <a class="lieu" href="#y-mori">Campo dei Mori</a>, <a class="lieu" href="#y-alvise">Sant'Alvise</a> et la lagune au <a class="lieu" href="#y-spiriti">Casino degli Spiriti</a>, tous à 5-10 min du Ghetto.</p>
-    <details class="eco"><summary>Version moins chère <span>≈ 40 € de moins</span></summary><ul><li><b>Midi</b> : tramezzini chez <a class="lieu" href="#y-tiziano">Bar Tiziano</a> (~15 € à deux).</li><li><b>Dîner du retour</b> : sandwichs achetés dans un supermarché près de Piazzale Roma avant de partir, au lieu de prix d'aéroport à Roissy.</li></ul></details>
+    <div class="r"><div class="h">16h20</div><div><p>Aéroport Marco Polo. Vol EJU4554 à <b>18h30</b> (enregistrement en ligne, pas de bagage à déposer).</p></div></div>
+    <div class="r"><div class="h">20h25</div><div><p>Atterrissage à Roissy, terminal 2D. Dîner rapide, puis 10 min à pied jusqu'à la gare TGV.</p></div></div>
+    <div class="r"><div class="h">22h07</div><div><p><b>Train OUIGO</b> Aéroport CDG 2 → Tourcoing, avec 1h40 de marge. En cas de gros retard du vol, le billet s'échange en ligne jusqu'à 30 min avant (avec frais).</p></div></div>
   </div>
+</div>
+
+<div class="carte">
+  <h3 style="margin-top:0">Fermetures à connaître</h3>
+  <ul class="l">
+    <li><b>Lundi 22</b> : Accademia, marché aux poissons du Rialto, musée de la dentelle de Burano.</li>
+    <li><b>Mardi 23</b> : Peggy Guggenheim, Punta della Dogana, Dal Moro's.</li>
+    <li><b>Églises « Chorus »</b> (San Sebastiano, Madonna dell'Orto…) : lundi-samedi 10h30-17h.</li>
+    <li><b>Opéra</b> : seulement le mardi 23 à 19h. Rien le mercredi soir, ça tombe bien.</li>
+  </ul>
+</div>
+
+<!-- ============ ENVIES ============ -->
+<h2 id="envies">Envies<small>coche ce qui est fait, étoile ce qu'on fait aujourd'hui</small></h2>
+<div class="carte jourbox">
+  <h3 style="margin-top:0">Aujourd'hui</h3>
+  <ol id="aujourdhui"></ol>
+  <p class="note" id="aujourdhui-vide">Le matin, touchez l'étoile ☆ à côté des envies du jour : elles s'affichent ici.</p>
+  <button type="button" id="vider">Nouvelle journée (vider)</button>
+</div>
+<div id="envies-liste"></div>
+
+<div class="carte">
+  <h3 style="margin-top:0">Pour dépenser moins</h3>
+  <ul class="l">
+    <li>Café <b>au comptoir</b> (~1,50 €, contre 6 € assis place Saint-Marc), spritz à Campo Santa Margherita (3-5 €).</li>
+    <li>Midi : tramezzini, pizza à la part ou cicchetti debout (~15 € à deux au lieu de 30 €).</li>
+    <li>Soir : tournée des bacari (~30-35 € à deux) au lieu d'une trattoria (60-90 €).</li>
+    <li>Concert : Interpreti Veneziani (~30 €) plutôt que la Pietà (~45 €). Musée : l'Accademia coûte 2 € si vous avez 18-25 ans.</li>
+    <li>Eau des fontaines (gratuite), repas de Roissy apportés de la maison, pique-nique seulement dans les jardins (pas sur les ponts).</li>
+  </ul>
 </div>
 
 <!-- ============ Y ALLER ============ -->
@@ -238,51 +238,40 @@
 <div class="formules"><button type="button" data-f="confort">Version confort<b id="tot-confort"></b></button><button type="button" data-f="eco">Version petit budget<b id="tot-eco"></b></button></div>
 <p class="note" style="margin:6px 4px 0">Un bouton coche d'un coup toutes les lignes de la version. Tu peux ensuite ajuster à la main.</p>
 <div class="carte" id="choix">
-  <h3>Hôtel</h3>
+  <h3>Hôtel et trajets</h3>
   <label class="c"><input type="checkbox" id="b-hotel" data-prix="294.84" checked><span class="t">B&amp;B HOTEL Venezia Laguna, 3 nuits, chambre vue mer, petit-déj inclus<small>à payer à l'hôtel</small></span><span class="prix">294,84 €</span></label>
-  <h3>Transports</h3>
   <label class="c"><input type="checkbox" id="b-atvo" data-prix="40" checked><span class="t">Bus ATVO aéroport ↔ Piazzale Roma, aller-retour<small>20 € A/R par personne</small></span><span class="prix">40 €</span></label>
+  <label class="c"><input type="checkbox" id="b-taxe" data-prix="21" checked><span class="t">Taxe de séjour, payée à l'hôtel<small>3,50 € par personne et par nuit</small></span><span class="prix">21 €</span></label>
   <label class="c"><input type="checkbox" id="b-pm" data-prix="6"><span class="t">Si épuisés : People Mover, ~2 trajets chacun<small>1,50 € le trajet</small></span><span class="prix">6 €</span></label>
   <label class="c"><input type="checkbox" id="b-billets" data-prix="38"><span class="t">Si épuisés : 2 billets vaporetto chacun<small>9,50 € le trajet, au distributeur ou dans l'appli AVM</small></span><span class="prix">38 €</span></label>
   <label class="c"><input type="checkbox" id="b-pass24" data-prix="50"><span class="t">Pass vaporetto 24 h, seulement pour le jour de Murano/Burano<small>25 € par personne</small></span><span class="prix">50 €</span></label>
-  <label class="c"><input type="checkbox" id="b-taxe" data-prix="21" checked><span class="t">Taxe de séjour, payée à l'hôtel<small>3,50 € par personne et par nuit</small></span><span class="prix">21 €</span></label>
-
-  <h3>Visites</h3>
+  <h3>Mercredi soir</h3>
+  <label class="c"><input type="checkbox" id="b-gondole" data-prix="90" checked><span class="t">Gondole mercredi 18h20, 30 min, rien qu'à deux<small>tarif officiel avant 19h, pour la gondole entière, en liquide (110 € après 19h, ~150-200 € si réservée en ligne)</small></span><span class="prix">90 €</span></label>
+  <label class="c"><input type="checkbox" id="b-m5" data-prix="135" checked><span class="t">Dîner à la Taverna La Fenice<small>plats autour de 30 €, compter 120-150 € à deux</small></span><span class="prix">135 €</span></label>
+  <h3>Repas</h3>
+  <label class="c"><input type="checkbox" id="b-roissy" data-prix="55" checked><span class="t">Repas à Roissy : petit-déj lundi + dîner jeudi soir<small>prix d'aéroport</small></span><span class="prix">55 €</span></label>
+  <label class="c"><input type="checkbox" id="b-midis" data-prix="90" checked><span class="t">3 midis (mardi, mercredi, jeudi)<small>~30 € à deux : cicchetti, pizza, pâtes</small></span><span class="prix">90 €</span></label>
+  <label class="c"><input type="checkbox" id="b-diners" data-prix="120" checked><span class="t">2 dîners (lundi, mardi)<small>~60 € à deux en trattoria</small></span><span class="prix">120 €</span></label>
+  <label class="c"><input type="checkbox" id="b-extra" data-prix="80" checked><span class="t">Gelati, cafés, spritz en plus, eau<small>~20 € par jour</small></span><span class="prix">80 €</span></label>
+  <h3>Envies payantes</h3>
   <label class="c"><input type="checkbox" id="b-doges" data-prix="60" checked><span class="t">Palais des Doges + Musée Correr<small>30 € en ligne si acheté avant le 22 janvier (sinon 35 €)</small></span><span class="prix">60 €</span></label>
   <label class="c"><input type="checkbox" id="b-secrets" data-prix="50"><span class="t">Itinéraires secrets du Palais<small>~25 € par personne, visite guidée</small></span><span class="prix">50 €</span></label>
   <label class="c"><input type="checkbox" id="b-basilique" data-prix="20" checked><span class="t">Basilique Saint-Marc, entrée simple<small>10 € par personne, créneau réservé</small></span><span class="prix">20 €</span></label>
   <label class="c"><input type="checkbox" id="b-basilique2" data-prix="40"><span class="t">Supplément billet complet : Pala d'Oro + terrasse des chevaux<small>30 € au lieu de 10 €</small></span><span class="prix">+40 €</span></label>
   <label class="c"><input type="checkbox" id="b-campanile" data-prix="30"><span class="t">Campanile de Saint-Marc<small>15 € par personne</small></span><span class="prix">30 €</span></label>
   <label class="c"><input type="checkbox" id="b-bovolo" data-prix="20" checked><span class="t">Scala Contarini del Bovolo<small>~10 € par personne</small></span><span class="prix">20 €</span></label>
-  <label class="c"><input type="checkbox" id="b-giorgio" data-prix="54"><span class="t">San Giorgio Maggiore : bateau aller-retour + clocher<small>2 × 9,50 € + ~8 € par personne</small></span><span class="prix">54 €</span></label>
   <label class="c"><input type="checkbox" id="b-gugg" data-prix="34" checked><span class="t">Peggy Guggenheim<small>17 € (9 € étudiant de moins de 26 ans)</small></span><span class="prix">34 €</span></label>
   <label class="c"><input type="checkbox" id="b-accad" data-prix="30"><span class="t">Gallerie dell'Accademia<small>15 € (2 € pour les 18-25 ans de l'UE)</small></span><span class="prix">30 €</span></label>
-  <label class="c"><input type="checkbox" id="b-vivaldi" data-prix="90" checked><span class="t">Concert Vivaldi à la Pietà, mardi 19h<small>~40-50 € par personne selon la place</small></span><span class="prix">90 €</span></label>
   <label class="c"><input type="checkbox" id="b-chorus" data-prix="30"><span class="t">Chorus Pass (églises secrètes : San Sebastiano, Madonna dell'Orto, Sant'Alvise, San Pietro di Castello, Redentore…)<small>15 € par personne pour toutes les églises Chorus, rentable dès 5 églises (3,50 € l'une). Ouvertes lun-sam 10h30-17h</small></span><span class="prix">30 €</span></label>
+  <label class="c"><input type="checkbox" id="b-giorgio" data-prix="54"><span class="t">San Giorgio Maggiore : bateau aller-retour + clocher<small>2 × 9,50 € + ~8 € par personne</small></span><span class="prix">54 €</span></label>
   <label class="c"><input type="checkbox" id="b-traghetto" data-prix="4"><span class="t">Traghetto (traversée du Grand Canal en gondole)<small>2 € par personne</small></span><span class="prix">4 €</span></label>
-  <label class="c"><input type="checkbox" id="b-gondole" data-prix="90" checked><span class="t">Gondole mercredi 18h20, 30 min, rien qu'à deux<small>tarif officiel avant 19h, pour la gondole entière, en liquide (110 € après 19h, ~150-200 € si réservée en ligne)</small></span><span class="prix">90 €</span></label>
   <label class="c"><input type="checkbox" id="b-murano" data-prix="40"><span class="t">Murano + Burano : démo de verre soufflé et un petit souvenir<small>+ le pass 24 h ci-dessus pour les bateaux</small></span><span class="prix">40 €</span></label>
-
-  <h3>Manger (estimations pour 2)</h3>
-  <label class="c"><input type="checkbox" id="b-m1" data-prix="50" checked><span class="t">J1 soir : spritz au bacaro + pizza ou trattoria</span><span class="prix">50 €</span></label>
-  <label class="c"><input type="checkbox" id="b-m2" data-prix="30" checked><span class="t">J2 midi : tramezzini, cicchetti ou pasta à emporter</span><span class="prix">30 €</span></label>
-  <label class="c"><input type="checkbox" id="b-m3" data-prix="90" checked><span class="t">J2 soir : Trattoria alla Scala<small>30-50 € par personne</small></span><span class="prix">90 €</span></label>
-  <label class="c"><input type="checkbox" id="b-m4" data-prix="30" checked><span class="t">J3 midi : pizza ou cicchetti</span><span class="prix">30 €</span></label>
-  <label class="c"><input type="checkbox" id="b-m5" data-prix="135" checked><span class="t">J3 soir : dîner à la Taverna La Fenice<small>plats autour de 30 €, compter 120-150 € à deux</small></span><span class="prix">135 €</span></label>
-  <label class="c"><input type="checkbox" id="b-m6" data-prix="30" checked><span class="t">J4 midi : cicchetti</span><span class="prix">30 €</span></label>
-  <label class="c"><input type="checkbox" id="b-roissy" data-prix="55" checked><span class="t">Repas à Roissy : petit-déj lundi + dîner jeudi soir<small>prix d'aéroport</small></span><span class="prix">55 €</span></label>
-  <label class="c"><input type="checkbox" id="b-extra" data-prix="80" checked><span class="t">Gelati, cafés, spritz en plus, eau<small>~20 € par jour</small></span><span class="prix">80 €</span></label>
+  <label class="c"><input type="checkbox" id="b-vivaldi" data-prix="90"><span class="t">Concert Vivaldi à la Pietà (19h)<small>~40-50 € par personne selon la place</small></span><span class="prix">90 €</span></label>
   <label class="c"><input type="checkbox" id="b-souv" data-prix="50"><span class="t">Souvenirs<small>masque, verre de Murano… <a href="#souvenirs">voir les photos</a></small></span><span class="prix">50 €</span></label>
-
-  <h3>Version petit budget (remplace les repas et le concert)</h3>
+  <h3>Version petit budget (remplace les repas)</h3>
   <label class="c"><input type="checkbox" id="e-roissy" data-prix="15"><span class="t">Roissy : repas apportés ou achetés au supermarché<small>au lieu de 55 €</small></span><span class="prix">15 €</span></label>
-  <label class="c"><input type="checkbox" id="e-m1" data-prix="25"><span class="t">J1 soir : pizza à la part ou cicchetti debout<small>au lieu de 50 €</small></span><span class="prix">25 €</span></label>
-  <label class="c"><input type="checkbox" id="e-m2" data-prix="20"><span class="t">J2 midi : tramezzini au comptoir<small>au lieu de 30 €</small></span><span class="prix">20 €</span></label>
-  <label class="c"><input type="checkbox" id="e-vivaldi" data-prix="60"><span class="t">J2 : concert Interpreti Veneziani à San Vidal<small>~30 € chacun, au lieu de 90 € à la Pietà</small></span><span class="prix">60 €</span></label>
-  <label class="c"><input type="checkbox" id="e-m3" data-prix="35"><span class="t">J2 soir : tournée des bacari<small>au lieu de 90 €</small></span><span class="prix">35 €</span></label>
-  <label class="c"><input type="checkbox" id="e-m4" data-prix="20"><span class="t">J3 midi : pizza à la part<small>au lieu de 30 €</small></span><span class="prix">20 €</span></label>
-  <label class="c"><input type="checkbox" id="e-m5" data-prix="40"><span class="t">J3 soir : cicchetti au bord du canal (Al Squero, Schiavi)<small>au lieu de 135 €</small></span><span class="prix">40 €</span></label>
-  <label class="c"><input type="checkbox" id="e-m6" data-prix="15"><span class="t">J4 midi : tramezzini<small>au lieu de 30 €</small></span><span class="prix">15 €</span></label>
+  <label class="c"><input type="checkbox" id="e-midis" data-prix="45"><span class="t">3 midis : tramezzini, pizza à la part<small>~15 € à deux, au lieu de 90 €</small></span><span class="prix">45 €</span></label>
+  <label class="c"><input type="checkbox" id="e-diners" data-prix="60"><span class="t">2 dîners : tournée des bacari<small>~30 € à deux, au lieu de 120 €</small></span><span class="prix">60 €</span></label>
   <label class="c"><input type="checkbox" id="e-extra" data-prix="40"><span class="t">Gelati, cafés au comptoir, spritz à 3 €, eau des fontaines<small>~10 € par jour, au lieu de 80 €</small></span><span class="prix">40 €</span></label>
   <div class="total"><span>Total choisi<br>pour vous 2</span><b id="total">0 €</b></div>
 </div>
@@ -297,14 +286,14 @@
   <label class="c"><input type="checkbox" id="t-hotel" checked><span class="t"><b>Hôtel</b> : réservé sur Booking, arrivée 15h-16h validée, à payer sur place. Demander à laisser les sacs le 25 après 11h.<small>Annulation gratuite jusqu'au 14 février 23h59</small><br><a class="resa" href="https://www.booking.com/mytrips" target="_blank" rel="noopener">Mes voyages Booking</a></span><span class="date">fait</span></label>
   <label class="c"><input type="checkbox" id="t-checkin"><span class="t"><b>Enregistrement en ligne easyJet</b>, aller et retour (ouvre 30 jours avant), cartes d'embarquement dans l'appli<br><a class="resa" href="https://www.easyjet.com/fr/manage/my-bookings" target="_blank" rel="noopener">Mes réservations easyJet</a></span><span class="date">dès le 23 janv.</span></label>
   <label class="c"><input type="checkbox" id="t-ceam"><span class="t"><b>Carte européenne d'assurance maladie</b> (gratuite, sur ameli.fr), une pour chacun<small>Délai d'envoi d'environ 2 semaines</small><br><a class="resa" href="https://www.ameli.fr/assure/droits-demarches/europe-international/protection-sociale-etranger/vacances-etranger" target="_blank" rel="noopener">Commander sur ameli</a></span><span class="date">avant 1er fév.</span></label>
-  <label class="c"><input type="checkbox" id="t-doges"><span class="t"><b>Palais des Doges</b> en ligne (30 € au lieu de 35 €), pour le mardi 23 à 9h15<small>palazzoducale.visitmuve.it</small><br><a class="resa" href="https://muve.vivaticket.it/en/tour/palazzo-ducale/2478" target="_blank" rel="noopener">Réserver en ligne</a></span><span class="date">avant 22 janv.</span></label>
+  <label class="c"><input type="checkbox" id="t-doges"><span class="t"><b>Palais des Doges</b> en ligne (30 € au lieu de 35 €), pour le jour choisi (le matin, moins de monde)<small>palazzoducale.visitmuve.it</small><br><a class="resa" href="https://muve.vivaticket.it/en/tour/palazzo-ducale/2478" target="_blank" rel="noopener">Réserver en ligne</a></span><span class="date">avant 22 janv.</span></label>
   <label class="c"><input type="checkbox" id="t-secrets"><span class="t"><b>Itinéraires secrets</b> si vous les voulez (peu de places)<br><a class="resa" href="https://muve.vivaticket.it/en/tour/itinerari-segreti/566" target="_blank" rel="noopener">Réserver en ligne</a></span><span class="date">avant 22 janv.</span></label>
-  <label class="c"><input type="checkbox" id="t-basilique"><span class="t"><b>Basilique Saint-Marc</b>, créneau du mardi 23 vers 11h30 (billets nominatifs)<small>tickets.basilicasanmarco.it</small><br><a class="resa" href="https://tickets.basilicasanmarco.it/it/negozio" target="_blank" rel="noopener">Réserver en ligne</a></span><span class="date">avant 8 fév.</span></label>
+  <label class="c"><input type="checkbox" id="t-basilique"><span class="t"><b>Basilique Saint-Marc</b>, créneau du jour choisi (billets nominatifs)<small>tickets.basilicasanmarco.it</small><br><a class="resa" href="https://tickets.basilicasanmarco.it/it/negozio" target="_blank" rel="noopener">Réserver en ligne</a></span><span class="date">avant 8 fév.</span></label>
   <label class="c"><input type="checkbox" id="t-diner"><span class="t"><b>Taverna La Fenice</b>, mercredi 24 à 19h15, table pour 2 : sur TheFork ou au <a href="tel:+390415223856">+39 041 522 3856</a>. Préciser « niente pesce » pour Mathis.<br><a class="resa" href="https://module.thefork.com/en_GB/module/282763-c667c/80671-654" target="_blank" rel="noopener">Réserver sur TheFork</a></span><span class="date">avant 10 fév.</span></label>
-  <label class="c"><input type="checkbox" id="t-vivaldi"><span class="t"><b>Concert Vivaldi</b>, mardi 23 à 19h à la Pietà : les dates de février 2027 ne sont pas encore en vente. Vérifier en janvier et prendre 2 places.<br><a class="resa" href="https://www.tiqets.com/en/venice-attractions-c71510/tickets-for-venice-vivaldi-four-seasons-concert-p1036652" target="_blank" rel="noopener">Voir les dates</a></span><span class="date">en janvier</span></label>
-  <label class="c"><input type="checkbox" id="t-scala"><span class="t"><b>Trattoria alla Scala</b>, mardi 23 à 20h30, table pour 2. Préciser « niente pesce ».<br><a class="resa" href="https://www.trattoriaallascala.it/" target="_blank" rel="noopener">Réserver en ligne</a></span><span class="date">avant 9 fév.</span></label>
-  <label class="c"><input type="checkbox" id="t-gondole"><span class="t"><b>Gondole de mercredi 18h20</b> : mardi après-midi, passer à la station Santa Maria del Giglio et fixer l'heure avec un gondolier (90 € en liquide, prévoir des billets). Ou réserver en ligne une « private gondola ride » à heure fixe (plus cher, ~150-200 €).<br><a class="resa" href="https://www.invenicetoday.com/en/Venice-Tours/gondola-tours/private-gondola-ride-30-minutes-venice.htm" target="_blank" rel="noopener">En ligne (~150 €)</a></span><span class="date">mardi 23</span></label>
-  <label class="c"><input type="checkbox" id="t-gugg"><span class="t"><b>Peggy Guggenheim</b> ou Accademia, mercredi 24 à 10h30, créneau en ligne<small>guggenheim-venice.it</small><br><a class="resa" href="https://ticket.guggenheim-venice.it/en/" target="_blank" rel="noopener">Guggenheim</a> <a class="resa" href="https://gallerieaccademia.eventim-inhouse.de/webshop/webticket/timeslot" target="_blank" rel="noopener">Accademia</a></span><span class="date">avant 17 fév.</span></label>
+  <label class="c"><input type="checkbox" id="t-vivaldi"><span class="t"><b>Concert Vivaldi</b>, à la Pietà (19h), si vous en avez envie un soir : les dates de février 2027 ne sont pas encore en vente. Vérifier en janvier et prendre 2 places.<br><a class="resa" href="https://www.tiqets.com/en/venice-attractions-c71510/tickets-for-venice-vivaldi-four-seasons-concert-p1036652" target="_blank" rel="noopener">Voir les dates</a></span><span class="date">en janvier</span></label>
+  <label class="c"><input type="checkbox" id="t-scala"><span class="t"><b>Trattoria alla Scala</b> (si vous voulez un vrai dîner lundi ou mardi), table pour 2. Préciser « niente pesce ».<br><a class="resa" href="https://www.trattoriaallascala.it/" target="_blank" rel="noopener">Réserver en ligne</a></span><span class="date">avant 9 fév.</span></label>
+  <label class="c"><input type="checkbox" id="t-gondole"><span class="t"><b>Gondole de mercredi 18h20</b> : lundi soir ou mardi, passer à la station Santa Maria del Giglio et fixer l'heure avec un gondolier (90 € en liquide, prévoir des billets). Ou réserver en ligne une « private gondola ride » à heure fixe (plus cher, ~150-200 €).<br><a class="resa" href="https://www.invenicetoday.com/en/Venice-Tours/gondola-tours/private-gondola-ride-30-minutes-venice.htm" target="_blank" rel="noopener">En ligne (~150 €)</a></span><span class="date">mardi 23</span></label>
+  <label class="c"><input type="checkbox" id="t-gugg"><span class="t"><b>Peggy Guggenheim</b> ou Accademia, créneau en ligne le jour choisi (Guggenheim fermé le mardi, Accademia le lundi)<small>guggenheim-venice.it</small><br><a class="resa" href="https://ticket.guggenheim-venice.it/en/" target="_blank" rel="noopener">Guggenheim</a> <a class="resa" href="https://gallerieaccademia.eventim-inhouse.de/webshop/webticket/timeslot" target="_blank" rel="noopener">Accademia</a></span><span class="date">avant 17 fév.</span></label>
   <label class="c"><input type="checkbox" id="t-atvo"><span class="t"><b>Bus ATVO</b> A/R : en ligne (webticketing.atvo.it) ou au distributeur de l'aéroport<br><a class="resa" href="https://webticketing.atvo.it/" target="_blank" rel="noopener">Billets ATVO</a></span><span class="date">avant 22 fév.</span></label>
   <label class="c"><input type="checkbox" id="t-rolling"><span class="t"><b>Vaporetto</b> : pas de pass à acheter, tout se fait à pied. Si épuisés, billet simple à 9,50 € sur place. Pass 24 h (25 €) seulement si vous faites Murano et Burano.<br><a class="resa" href="https://www.veneziaunica.it/en/buy-tickets/public-transport-in-venice" target="_blank" rel="noopener">Billets vaporetto</a></span><span class="date">sur place</span></label>
   <label class="c"><input type="checkbox" id="t-maree"><span class="t"><b>La veille</b> : regarder la météo et la marée (acqua alta) sur comune.venezia.it/maree<br><a class="resa" href="https://www.comune.venezia.it/maree" target="_blank" rel="noopener">Voir les marées</a></span><span class="date">21 fév.</span></label>
@@ -432,6 +421,112 @@
 </main>
 
 <script>
+  const CATS = {"visites": "Monuments et musées", "balades": "Balades et vues (gratuit)", "secrets": "Coins secrets", "iles": "Îles et bateaux", "soirees": "Soirées et musique", "manger": "À manger", "boire": "À boire", "adresses": "Bacari et restos", "souvenirs": "Souvenirs"};
+  const ENVIES = [["visites", "doges", "Palais des Doges", "le palais du pouvoir, le pont des Soupirs de l'intérieur · 1h30-2h", "35 € (30 € en ligne)", "doges", "réserver"],
+    ["visites", "secrets_doges", "Itinéraires secrets du Palais", "prisons et passages cachés, visite guidée 1h15", "~25 €", "doges", "réserver"],
+    ["visites", "basilique", "Basilique Saint-Marc", "mosaïques d'or · pas de sac à dos, épaules couvertes", "10 € (30 € avec la terrasse)", "san_marco", "créneau"],
+    ["visites", "campanile", "Campanile de Saint-Marc", "ascenseur, vue sur toute la ville", "15 €", "san_marco", ""],
+    ["visites", "bovolo", "Scala Contarini del Bovolo", "escalier en colimaçon", "~10 €", "bovolo", ""],
+    ["visites", "gugg", "Peggy Guggenheim", "art moderne, terrasse sur le Grand Canal, expo sur le verre", "17 €", "guggenheim", "fermé mardi"],
+    ["visites", "accademia", "Gallerie dell'Accademia", "les grands peintres vénitiens", "15 € (2 € pour les 18-25 ans)", "accademia", "fermé lundi"],
+    ["visites", "frari", "Basilique des Frari", "Titien, gothique", "8 €", "frari", ""],
+    ["visites", "san_rocco", "Scuola Grande di San Rocco", "plafonds du Tintoret", "~10-14 €", "san_rocco", ""],
+    ["visites", "ca_doro", "Ca' d'Oro", "palais gothique sur le Grand Canal", "prix à vérifier", "ca_doro", ""],
+    ["visites", "salute", "Santa Maria della Salute", "la grande coupole", "gratuit", "salute", ""],
+    ["balades", "rialto", "Pont du Rialto", "et la vue sur le Grand Canal", "gratuit", "rialto", ""],
+    ["balades", "marche", "Marché du Rialto", "le matin, du lundi au samedi", "gratuit", "mercato_rialto", "matin"],
+    ["balades", "acqua_alta", "Libreria Acqua Alta", "livres dans des gondoles, le chat", "gratuit", "acqua_alta", ""],
+    ["balades", "squero", "Squero di San Trovaso", "l'atelier où l'on fabrique les gondoles", "gratuit", "squero", ""],
+    ["balades", "ghetto", "Le Ghetto", "le plus ancien ghetto, Cannaregio", "gratuit", "ghetto", ""],
+    ["balades", "misericordia", "Fondamenta della Misericordia", "canal, bars, ambiance du soir", "gratuit", "misericordia", ""],
+    ["balades", "santa_margherita", "Campo Santa Margherita", "la place des étudiants, apéro pas cher", "gratuit", "santa_margherita", ""],
+    ["balades", "giacomo", "Campo San Giacomo dall'Orio", "place calme et locale", "gratuit", "giacomo_orio", ""],
+    ["balades", "riva", "Coucher de soleil sur la Riva degli Schiavoni", "face à San Giorgio, vers 17h55", "gratuit", "pieta", "17h55"],
+    ["balades", "pont_accademia", "Coucher de soleil sur le pont de l'Accademia", "le Grand Canal et la Salute", "gratuit", "accademia", "17h55"],
+    ["balades", "costituzione", "Pont de la Constitution et gare Santa Lucia", "à 25 min de l'hôtel", "gratuit", "ferrovia", ""],
+    ["balades", "papadopoli", "Giardini Papadopoli", "petit parc, pique-nique autorisé", "gratuit", "papadopoli", ""],
+    ["balades", "zattere", "Les Zattere au soleil", "le grand quai face à la Giudecca", "gratuit", "nico", ""],
+    ["secrets", "tolentini", "Les Tolentini", "façade à colonnes, étudiants en architecture", "", "tolentini", ""],
+    ["secrets", "rio_marin", "Rio Marin", "canal calme, linge aux fenêtres", "", "rio_marin", ""],
+    ["secrets", "zan_degola", "Campo San Zan Degolà", "église byzantine du XIe siècle", "", "zan_degola", ""],
+    ["secrets", "mendicoli", "San Nicolò dei Mendicoli", "église du IXe siècle, quartier des pêcheurs", "", "mendicoli", ""],
+    ["secrets", "sebastiano", "San Sebastiano", "l'église de Véronèse · 3,50 €", "", "sebastiano", ""],
+    ["secrets", "milion", "Corte del Milion", "la cour de Marco Polo", "", "milion", ""],
+    ["secrets", "greci", "San Giorgio dei Greci", "le campanile penché", "", "greci", ""],
+    ["secrets", "bragora", "San Giovanni in Bragora", "le baptême de Vivaldi, à 2 min de la Pietà", "", "bragora", ""],
+    ["secrets", "vigna", "San Francesco della Vigna", "Palladio, un Bellini, des cloîtres", "", "vigna", ""],
+    ["secrets", "arsenale", "Porte de l'Arsenal", "les lions de pierre", "", "arsenale", ""],
+    ["secrets", "garibaldi", "Via Garibaldi", "la rue des courses des Vénitiens", "", "garibaldi", ""],
+    ["secrets", "pietro_castello", "San Pietro di Castello", "l'ancienne cathédrale sur son île · 3,50 €", "", "pietro_castello", ""],
+    ["secrets", "madonna_orto", "Madonna dell'Orto", "l'église du Tintoret · 3,50 €", "", "madonna_orto", ""],
+    ["secrets", "mori", "Campo dei Mori", "les marchands en turban", "", "mori", ""],
+    ["secrets", "alvise", "Sant'Alvise", "trois Tiepolo · 3,50 €", "", "alvise", ""],
+    ["secrets", "spiriti", "Casino degli Spiriti", "la lagune et San Michele à l'horizon", "", "spiriti", ""],
+    ["secrets", "sant_elena", "Sant'Elena", "promenade au bord de la lagune (loin)", "", "sant_elena", ""],
+    ["iles", "san_giorgio", "San Giorgio Maggiore", "clocher avec vue sur Saint-Marc", "bateau 9,50 € + ~8 €", "san_giorgio", ""],
+    ["iles", "giudecca", "Giudecca", "quais sans ponts, le Redentore, Panificio Crosara", "bateau 9,50 €", "giudecca", ""],
+    ["iles", "murano", "Murano", "verre soufflé, démonstrations", "pass 24 h 25 €", "murano", ""],
+    ["iles", "burano", "Burano", "maisons colorées, dentelle", "pass 24 h 25 €", "burano", "musée fermé lundi"],
+    ["iles", "torcello", "Torcello", "l'île des origines, mosaïques dorées", "~5-9 € + bateau", "torcello", ""],
+    ["iles", "traghetto", "Traversée en traghetto", "la gondole des Vénitiens, debout", "2 €", "#transports", ""],
+    ["iles", "grand_canal", "Le Grand Canal en vaporetto", "ligne 1 ou 2 : la plus belle vue de Venise", "9,50 €", "#transports", ""],
+    ["soirees", "vivaldi", "Concert Vivaldi à la Pietà", "les Quatre Saisons, 19h, 1h10 (dates 2027 à vérifier)", "~45 €", "pieta", "réserver"],
+    ["soirees", "interpreti", "Interpreti Veneziani à San Vidal", "concert baroque, 20h30-21h", "~30 €", "", "réserver"],
+    ["soirees", "opera", "Opéra Hänsel und Gretel, Teatro Malibran", "mardi 23 à 19h seulement", "~100 €", "", "mardi"],
+    ["soirees", "florian", "Caffè Florian avec l'orchestre", "le plus vieux café d'Italie, sur la place", "~6,50 € + 6-7 € de musique", "florian", ""],
+    ["manger", "cicchetti", "Cicchetti", "polpette, crostini, mozzarella in carrozza", "1,50-3 € pièce", "#plats", ""],
+    ["manger", "tramezzino", "Tramezzini", "sandwichs triangles bien garnis", "2-4 €", "#plats", ""],
+    ["manger", "risi", "Risi e bisi", "riz crémeux aux petits pois", "", "#plats", ""],
+    ["manger", "fegato", "Fegato alla veneziana", "foie de veau aux oignons", "", "#plats", ""],
+    ["manger", "ragu", "Bigoli ou pâtes au ragù", "pas « in salsa » : c'est aux anchois", "", "#plats", ""],
+    ["manger", "pasta_box", "Pâtes à emporter chez Dal Moro's", "dans une boîte, en marchant", "~10 €", "dal_moros", "fermé mardi"],
+    ["manger", "pizza_part", "Pizza à la part", "Antico Forno, près du Rialto", "3-5 €", "antico_forno", ""],
+    ["manger", "pizza", "Une vraie pizza", "Ae Oche, sur le chemin de l'hôtel", "10-15 €", "ae_oche", ""],
+    ["manger", "gelato", "Gelato", "Suso, Il Doge, Nico, Ca' d'Oro", "2,50-4,70 €", "suso", ""],
+    ["manger", "crosara", "Pâtisserie Panificio Crosara", "Giudecca, boulangerie de quartier", "", "giudecca", ""],
+    ["boire", "spritz", "Spritz", "à l'Aperol, ou au Select (le vrai vénitien)", "3-5 € au bacaro", "#plats", ""],
+    ["boire", "ombra", "Une « ombra » au bacaro", "petit verre de vin, debout au comptoir", "1-2,50 €", "#plats", ""],
+    ["boire", "prosecco", "Prosecco", "le vin pétillant de la région", "", "", ""],
+    ["boire", "cafe", "Espresso au comptoir", "comme les Vénitiens, en 2 minutes", "~1,50 €", "", ""],
+    ["boire", "cioccolata", "Cioccolata calda", "chocolat chaud épais, parfait en février", "", "", ""],
+    ["boire", "bellini", "Bellini", "prosecco et pêche, inventé à Venise (très cher au Harry's Bar)", "", "", ""],
+    ["adresses", "do_spade", "Cantina Do Spade", "bacaro, ouvert le soir", "€", "do_spade", ""],
+    ["adresses", "all_arco", "All'Arco", "bacaro, le midi seulement", "€", "all_arco", ""],
+    ["adresses", "do_mori", "Cantina Do Mori", "un des plus vieux bacari", "€", "do_mori", ""],
+    ["adresses", "schiavi", "Cantine del Vino già Schiavi", "crostini, face à l'atelier de gondoles", "€", "schiavi", ""],
+    ["adresses", "timon", "Al Timon", "bacaro sur un bateau, viandes grillées", "€-€€", "timon", ""],
+    ["adresses", "al_squero", "Osteria Al Squero", "cicchetti au bord du canal", "€", "al_squero", ""],
+    ["adresses", "tiziano", "Bar Tiziano", "tramezzini", "€", "tiziano", ""],
+    ["adresses", "alla_scala", "Trattoria alla Scala", "cuisine vénitienne, à réserver", "30-50 €/pers.", "alla_scala", "réserver"],
+    ["souvenirs", "masque", "Masque vénitien", "en papier mâché, fait main", "", "#souvenirs", ""],
+    ["souvenirs", "verre", "Verre de Murano", "label « Vetro Artistico Murano »", "", "#souvenirs", ""],
+    ["souvenirs", "dentelle", "Dentelle de Burano", "faite main, chère", "", "#souvenirs", ""]];
+  // liste des envies : case = fait, étoile = au programme du jour
+  let html = '';
+  for (const cat in CATS) {
+    html += '<div class="carte"><h3 style="margin-top:0">' + CATS[cat] + '</h3>';
+    for (const [c, k, nom, desc, prix, lien, tag] of ENVIES.filter(e => e[0] === cat)) {
+      const href = lien ? (lien[0] === '#' ? lien : '#y-' + lien) : '';
+      html += '<div class="item"><input type="checkbox" id="c-' + k + '" aria-label="Fait : ' + nom + '"><span class="t">' +
+        (href ? '<a class="lieu" href="' + href + '"><b>' + nom + '</b></a>' : '<b>' + nom + '</b>') + (tag ? '<span class="tag">' + tag + '</span>' : '') +
+        '<small>' + desc + (prix ? ' · <span class="prix">' + prix + '</span>' : '') + '</small></span>' +
+        '<button type="button" class="etoile" data-k="' + k + '" aria-pressed="false" aria-label="Au programme aujourd\'hui">☆</button></div>';
+    }
+    html += '</div>';
+  }
+  document.getElementById('envies-liste').innerHTML = html;
+  let jour = JSON.parse(localStorage.getItem('venise-jour') || '[]');
+  function dessinerJour() {
+    document.querySelectorAll('button.etoile').forEach(b => { const on = jour.includes(b.dataset.k); b.setAttribute('aria-pressed', on); b.textContent = on ? '★' : '☆'; });
+    document.getElementById('aujourdhui').innerHTML = jour.map(k => { const e = ENVIES.find(x => x[1] === k); return e ? '<li><a href="#c-' + k + '">' + e[2] + '</a></li>' : ''; }).join('');
+    document.getElementById('aujourdhui-vide').hidden = jour.length > 0;
+    localStorage.setItem('venise-jour', JSON.stringify(jour));
+  }
+  document.querySelectorAll('button.etoile').forEach(b => b.addEventListener('click', () => {
+    jour = jour.includes(b.dataset.k) ? jour.filter(k => k !== b.dataset.k) : [...jour, b.dataset.k]; dessinerJour();
+  }));
+  document.getElementById('vider').addEventListener('click', () => { jour = []; dessinerJour(); });
+  dessinerJour();
   // Cases à cocher mémorisées sur le téléphone + total du budget
   const cases = document.querySelectorAll('input[type=checkbox]');
   const memo = JSON.parse(localStorage.getItem('venise-choix') || '{}');
@@ -441,6 +536,7 @@
     cases.forEach(c => {
       if (c.dataset.prix && c.checked) total += +c.dataset.prix;
       if (c.closest('#taches')) c.parentElement.classList.toggle('fait', c.checked);
+      if (c.closest('#envies-liste')) c.parentElement.classList.toggle('fait', c.checked);
     });
     totalEl.textContent = total.toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' €';
   }
@@ -552,25 +648,25 @@
     g.innerHTML = g.dataset.photos.split('|').map(x => { const i = x.indexOf(':'); return figure(x.slice(0, i), x.slice(i + 1)); }).join('');
   });
   const DESC = {
-    "tolentini": "Grande façade à colonnes devant l'université d'architecture : étudiants assis sur les marches, ambiance de quartier, à 5 min de Piazzale Roma. <i>Quand :</i> tous les jours, en passant.",
-    "rio_marin": "Un canal étroit et tranquille, des petits restos avec tables au bord de l'eau, du linge aux fenêtres : la Venise des habitants. <i>Quand :</i> lundi en allant au Rialto, ou un soir sur le chemin du retour.",
-    "mendicoli": "Une des plus vieilles églises de Venise, au bout ouest de Dorsoduro, dans l'ancien quartier des pêcheurs. Presque jamais de visiteurs. Gratuit, environ 10h-12h et 15h-17h30 (horaires à vérifier). <i>Quand :</i> mercredi, avec San Sebastiano.",
-    "sebastiano": "L'église de Véronèse : il a peint le plafond, les volets de l'orgue et la sacristie, et il y est enterré. Peu de monde. 3,50 € (églises Chorus), lun-sam 10h30-17h. <i>Quand :</i> mercredi, entre le musée et les Zattere.",
-    "zan_degola": "Petit campo silencieux autour d'une église du XIe siècle aux colonnes byzantines. Elle est aujourd'hui orthodoxe russe : on la voit surtout de l'extérieur. <i>Quand :</i> lundi, sur le chemin du Rialto.",
-    "alvise": "Église de quartier tout au nord, avec trois grands Tiepolo, et quasiment personne. 3,50 € (Chorus), horaires à vérifier. <i>Quand :</i> jeudi matin.",
-    "mori": "Petit campo avec des statues de marchands en turban encastrées dans les murs (la légende des frères Mastelli). <i>Quand :</i> jeudi matin, à 2 min de la Madonna dell'Orto.",
-    "madonna_orto": "L'église du Tintoret : il y est enterré et a peint deux toiles immenses dans le chœur. Campo calme au bord du canal. 3,50 € (Chorus), lun-sam 10h30-17h. <i>Quand :</i> jeudi matin.",
-    "spiriti": "Au bout de la fondamenta, la lagune s'ouvre : l'île-cimetière de San Michele et Murano à l'horizon, et un silence total. <i>Quand :</i> jeudi matin (25 min aller-retour depuis la Madonna dell'Orto).",
-    "milion": "Cour cachée avec un puits et un arc de marbre, reste de la maison de Marco Polo. Juste derrière le Rialto, et pourtant presque personne. <i>Quand :</i> mercredi matin, avant le marché.",
-    "greci": "Église grecque au campanile penché au-dessus d'un canal, puis la fondamenta di San Lorenzo : briques nues, boutiques de quartier. <i>Quand :</i> mardi après-midi.",
-    "bragora": "La petite église où Vivaldi a été baptisé, sur le très calme Campo Bandiera e Moro, à 2 min de la Pietà. Horaires non confirmés. <i>Quand :</i> mardi, juste avant le concert.",
-    "vigna": "Église de Palladio dans un campo désert, un Bellini à l'intérieur et deux cloîtres. Gratuit, horaires variables (souvent fermé de 12h30 à 15h). <i>Quand :</i> mardi après-midi.",
-    "arsenale": "L'entrée de l'ancien chantier naval de la République, gardée par des lions de pierre ; l'un d'eux porte des inscriptions vikings. Gratuit, de l'extérieur. <i>Quand :</i> mardi, après la Riva.",
-    "garibaldi": "La large rue où les Vénitiens font leurs courses : marché le matin, bars de quartier (Alla Rampa, Strani, Bacaro Risorto, à vérifier). <i>Quand :</i> mardi.",
-    "pietro_castello": "L'ancienne cathédrale de Venise sur une petite île au bout de Castello : campanile blanc, linge aux fenêtres, bancs au bord de l'eau. Le coin le plus calme de la ville. 3,50 € (Chorus). <i>Quand :</i> mardi, à 20 min à pied de la Pietà.",
-    "sant_elena": "Quartier résidentiel tout au bout de Venise, avec une promenade arborée au bord de la lagune. <i>Quand :</i> seulement s'il vous reste du temps (c'est le plus loin de l'hôtel).",
-    "giudecca": "L'île en face des Zattere : quais sans ponts, façades colorées, vue sur toute la ville. Boulangerie Panificio Crosara (Fondamenta Sant'Eufemia), cicchetti au Bar Palanca, église du Redentore de Palladio (3,50 €). <i>Quand :</i> mercredi vers 15h-16h, avant de remonter vers la gondole.",
-    "torcello": "L'île des origines de Venise : basilique aux mosaïques dorées, presque vide en hiver (environ 5-9 €). Au moins une demi-journée. <i>Quand :</i> à la place de Murano et Burano, si vous préférez le calme."
+    "tolentini": "Grande façade à colonnes devant l'université d'architecture : étudiants assis sur les marches, ambiance de quartier, à 5 min de Piazzale Roma. <i>Idée :</i> tous les jours, en passant.",
+    "rio_marin": "Un canal étroit et tranquille, des petits restos avec tables au bord de l'eau, du linge aux fenêtres : la Venise des habitants. <i>Idée :</i> lundi en allant au Rialto, ou un soir sur le chemin du retour.",
+    "mendicoli": "Une des plus vieilles églises de Venise, au bout ouest de Dorsoduro, dans l'ancien quartier des pêcheurs. Presque jamais de visiteurs. Gratuit, environ 10h-12h et 15h-17h30 (horaires à vérifier). <i>Idée :</i> mercredi, avec San Sebastiano.",
+    "sebastiano": "L'église de Véronèse : il a peint le plafond, les volets de l'orgue et la sacristie, et il y est enterré. Peu de monde. 3,50 € (églises Chorus), lun-sam 10h30-17h. <i>Idée :</i> mercredi, entre le musée et les Zattere.",
+    "zan_degola": "Petit campo silencieux autour d'une église du XIe siècle aux colonnes byzantines. Elle est aujourd'hui orthodoxe russe : on la voit surtout de l'extérieur. <i>Idée :</i> lundi, sur le chemin du Rialto.",
+    "alvise": "Église de quartier tout au nord, avec trois grands Tiepolo, et quasiment personne. 3,50 € (Chorus), horaires à vérifier. <i>Idée :</i> jeudi matin.",
+    "mori": "Petit campo avec des statues de marchands en turban encastrées dans les murs (la légende des frères Mastelli). <i>Idée :</i> jeudi matin, à 2 min de la Madonna dell'Orto.",
+    "madonna_orto": "L'église du Tintoret : il y est enterré et a peint deux toiles immenses dans le chœur. Campo calme au bord du canal. 3,50 € (Chorus), lun-sam 10h30-17h. <i>Idée :</i> jeudi matin.",
+    "spiriti": "Au bout de la fondamenta, la lagune s'ouvre : l'île-cimetière de San Michele et Murano à l'horizon, et un silence total. <i>Idée :</i> jeudi matin (25 min aller-retour depuis la Madonna dell'Orto).",
+    "milion": "Cour cachée avec un puits et un arc de marbre, reste de la maison de Marco Polo. Juste derrière le Rialto, et pourtant presque personne. <i>Idée :</i> mercredi matin, avant le marché.",
+    "greci": "Église grecque au campanile penché au-dessus d'un canal, puis la fondamenta di San Lorenzo : briques nues, boutiques de quartier. <i>Idée :</i> mardi après-midi.",
+    "bragora": "La petite église où Vivaldi a été baptisé, sur le très calme Campo Bandiera e Moro, à 2 min de la Pietà. Horaires non confirmés. <i>Idée :</i> juste avant un concert à la Pietà.",
+    "vigna": "Église de Palladio dans un campo désert, un Bellini à l'intérieur et deux cloîtres. Gratuit, horaires variables (souvent fermé de 12h30 à 15h). <i>Idée :</i> mardi après-midi.",
+    "arsenale": "L'entrée de l'ancien chantier naval de la République, gardée par des lions de pierre ; l'un d'eux porte des inscriptions vikings. Gratuit, de l'extérieur. <i>Idée :</i> mardi, après la Riva.",
+    "garibaldi": "La large rue où les Vénitiens font leurs courses : marché le matin, bars de quartier (Alla Rampa, Strani, Bacaro Risorto, à vérifier). <i>Idée :</i> mardi.",
+    "pietro_castello": "L'ancienne cathédrale de Venise sur une petite île au bout de Castello : campanile blanc, linge aux fenêtres, bancs au bord de l'eau. Le coin le plus calme de la ville. 3,50 € (Chorus). <i>Idée :</i> mardi, à 20 min à pied de la Pietà.",
+    "sant_elena": "Quartier résidentiel tout au bout de Venise, avec une promenade arborée au bord de la lagune. <i>Idée :</i> seulement s'il vous reste du temps (c'est le plus loin de l'hôtel).",
+    "giudecca": "L'île en face des Zattere : quais sans ponts, façades colorées, vue sur toute la ville. Boulangerie Panificio Crosara (Fondamenta Sant'Eufemia), cicchetti au Bar Palanca, église du Redentore de Palladio (3,50 €). <i>Idée :</i> mercredi vers 15h-16h, avant de remonter vers la gondole.",
+    "torcello": "L'île des origines de Venise : basilique aux mosaïques dorées, presque vide en hiver (environ 5-9 €). Au moins une demi-journée. <i>Idée :</i> à la place de Murano et Burano, si vous préférez le calme."
     };
   const GROUPES = { secrets: 'Coins secrets · là où vivent les Vénitiens', pres: 'Autour de l\'hôtel · moins de 32 min à pied', visite: 'Visites et balades', iles: 'Îles · en bateau seulement', manger: 'Manger et boire' };
   const minutes = m => Math.round(m / 75); // 4,5 km/h
@@ -632,7 +728,7 @@
   const budget = [...document.querySelectorAll('#choix input[data-prix]')];
   const FORMULES = {
     confort: budget.filter(c => c.defaultChecked).map(c => c.id),
-    eco: ['b-hotel', 'b-atvo', 'b-taxe', 'b-doges', 'b-basilique', 'b-gugg', 'b-gondole', 'b-traghetto',
+    eco: ['b-hotel', 'b-atvo', 'b-taxe', 'b-doges', 'b-basilique', 'b-gugg', 'b-gondole', 'b-m5', 'b-traghetto',
           ...budget.filter(c => c.id.startsWith('e-')).map(c => c.id)],
   };
   const somme = ids => budget.filter(c => ids.includes(c.id)).reduce((t, c) => t + +c.dataset.prix, 0).toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' €';
