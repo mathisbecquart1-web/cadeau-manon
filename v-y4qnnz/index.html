@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbf1df">
+<title>Venezia · 22 → 25 février</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:opsz,wght@9..144,400..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --creme:#fbf1df; --rose:#e8559a; --jaune:#f6c945; --turquoise:#37c4c9; --corail:#ef6f55; --olive:#7f9c46;
+          --ciel:#8fd3ee; --encre:#1f2a44; --sarcelle:#1f8f8a; --lilas:#8e6bc4; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 58px; }
+  body { background: var(--creme); color: var(--encre); font: 17px/1.45 Fraunces, Georgia, serif; padding-bottom: env(safe-area-inset-bottom); }
+  a { color: var(--sarcelle); }
+  .mono { font-family: "Space Mono", ui-monospace, monospace; }
+  .main { font-family: Caveat, cursive; }
+  header { padding: 40px 18px 22px; text-align: center; }
+  header h1 { font-size: 64px; line-height: 1; font-weight: 800; color: var(--rose); letter-spacing: -1px; }
+  header p { font-family: Caveat, cursive; font-size: 26px; margin-top: 6px; }
+  header .tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .tag { font: 700 12px/1 "Space Mono", monospace; padding: 6px 9px; border-radius: 99px; background: var(--encre); color: var(--creme); }
+  nav { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; overflow-x: auto; padding: 9px 12px;
+        background: rgba(251,241,223,.94); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-bottom: 2px solid var(--encre); scrollbar-width: none; }
+  nav::-webkit-scrollbar { display: none; }
+  nav a { flex: none; font: 700 13px/1 "Space Mono", monospace; text-decoration: none; color: var(--encre); padding: 9px 12px; border: 2px solid var(--encre); border-radius: 99px; background: #fff; }
+  main { max-width: 640px; margin: 0 auto; padding: 0 14px 60px; }
+  h2 { font-size: 34px; font-weight: 800; margin: 38px 4px 12px; line-height: 1.1; }
+  h2 small { display: block; font: 600 22px Caveat, cursive; color: var(--sarcelle); }
+  h3 { font-size: 20px; font-weight: 700; margin: 18px 0 6px; }
+  .carte { background: #fff; border: 2px solid var(--encre); border-radius: 16px; padding: 14px 15px; margin: 12px 0; box-shadow: 4px 4px 0 var(--encre); }
+  .jour { padding: 0; overflow: hidden; }
+  .jour > .tete { padding: 12px 15px; color: #fff; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .jour > .tete b { font-size: 24px; }
+  .jour > .tete span { font: 700 12px "Space Mono", monospace; text-align: right; }
+  .jour .corps { padding: 6px 15px 14px; }
+  .r { display: grid; grid-template-columns: 58px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px dashed #d9cdb6; }
+  .r:last-child { border-bottom: 0; }
+  .r > .h { font: 700 13px/1.6 "Space Mono", monospace; color: var(--sarcelle); }
+  .r p { font-size: 16px; }
+  .r p + p { margin-top: 4px; }
+  .opt { display: inline-block; font: 700 11px/1 "Space Mono", monospace; background: var(--jaune); padding: 4px 6px; border-radius: 5px; vertical-align: 2px; }
+  .ferme { display: inline-block; font: 700 11px/1 "Space Mono", monospace; background: var(--corail); color: #fff; padding: 4px 6px; border-radius: 5px; vertical-align: 2px; }
+  .note { font-size: 14px; color: #55607a; }
+  .alerte { background: #fff4d6; border-color: var(--jaune); box-shadow: 4px 4px 0 var(--jaune); }
+  ul.l { list-style: none; }
+  ul.l li { padding: 8px 0; border-bottom: 1px dashed #d9cdb6; font-size: 16px; }
+  ul.l li:last-child { border-bottom: 0; }
+  ul.l li b { font-weight: 700; }
+  .prix { font: 700 13px "Space Mono", monospace; color: var(--rose); white-space: nowrap; }
+  /* budget et cases à cocher */
+  label.c { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px dashed #d9cdb6; cursor: pointer; font-size: 16px; }
+  label.c:last-child { border-bottom: 0; }
+  label.c input { flex: none; width: 22px; height: 22px; margin-top: 1px; accent-color: var(--sarcelle); }
+  label.c .t { flex: 1; }
+  label.c .t small { display: block; font-size: 13px; color: #55607a; }
+  label.c .prix { margin-left: auto; padding-left: 6px; }
+  .fait .t { text-decoration: line-through; opacity: .55; }
+  .total { position: sticky; bottom: 10px; z-index: 4; margin-top: 16px; background: var(--encre); color: var(--creme); border-radius: 16px; padding: 14px 16px;
+           display: flex; justify-content: space-between; align-items: center; box-shadow: 4px 4px 0 var(--rose); }
+  .total b { font: 700 28px "Space Mono", monospace; color: var(--jaune); }
+  .total span { font-size: 14px; }
+  .date { font: 700 12px "Space Mono", monospace; color: #fff; background: var(--rose); padding: 3px 6px; border-radius: 5px; white-space: nowrap; }
+  .phrase { font-family: Caveat, cursive; font-size: 24px; color: var(--sarcelle); line-height: 1.15; }
+  footer { text-align: center; font: 600 22px Caveat, cursive; padding: 30px 0 50px; color: var(--rose); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Venezia</h1>
+  <p>lundi 22 → jeudi 25 février 2027 · Mathis &amp; Manon</p>
+  <div class="tags"><span class="tag">3 nuits</span><span class="tag">après le Carnaval</span><span class="tag">1 à 10 °C</span></div>
+</header>
+
+<nav>
+  <a href="#programme">Programme</a><a href="#budget">Budget</a><a href="#reserver">À réserver</a><a href="#manger">Manger</a><a href="#pratique">Pratique</a>
+</nav>
+
+<main>
+
+<!-- ============ PROGRAMME ============ -->
+<h2 id="programme">Programme<small>2-3 choses par jour, le reste on flâne</small></h2>
+
+<div class="carte alerte">
+  <p><b>Bon à savoir.</b> Le Carnaval 2027 se termine le 9 février : on arrive 2 semaines après. Moins de monde, prix normaux, et pas de taxe d'accès à payer en février.</p>
+  <p class="note" style="margin-top:6px">L'hôtel est sur l'île du Tronchetto, au bout ouest de Venise. Le People Mover (petit métro) va à Piazzale Roma en 3 min.</p>
+</div>
+
+<div class="carte jour">
+  <div class="tete" style="background:var(--rose)"><b>J1 · Lundi 22</b><span>arrivée<br>15h10 Marco Polo</span></div>
+  <div class="corps">
+    <div class="r"><div class="h">15h10</div><div><p>Atterrissage. Bagages, puis sortie et <b>bus ATVO « Venezia Express »</b>, arrêt C, direction Piazzale Roma (20 min, ~12 € par personne).</p></div></div>
+    <div class="r"><div class="h">16h15</div><div><p>Piazzale Roma, puis <b>People Mover</b> jusqu'à Tronchetto (3 min, 1,50 €). L'hôtel est à côté de l'arrêt.</p><p class="note">Check-in, on pose les valises.</p></div></div>
+    <div class="r"><div class="h">17h15</div><div><p>People Mover, puis balade à pied de Piazzale Roma au <b>pont du Rialto</b> par Santa Croce et San Polo (~30 min). Le soleil se couche vers 17h55 : on arrive sur le Grand Canal à l'heure bleue.</p></div></div>
+    <div class="r"><div class="h">18h30</div><div><p>Premier spritz et cicchetti dans un <b>bacaro</b> près du Rialto (Cantina Do Spade, ouvert le soir).</p></div></div>
+    <div class="r"><div class="h">20h00</div><div><p>Dîner simple : pizza ou trattoria (voir <a href="#manger">Manger</a>).</p></div></div>
+    <div class="r"><div class="h">Retour</div><div><p>Vaporetto <b>ligne 2</b> Rialto → Tronchetto, ou à pied jusqu'à Piazzale Roma puis People Mover (dernier départ vers 22h50).</p></div></div>
+    <p class="note" style="margin-top:6px"><span class="ferme">fermé lundi</span> Accademia, marché aux poissons, musée de la dentelle de Burano.</p>
+  </div>
+</div>
+
+<div class="carte jour">
+  <div class="tete" style="background:var(--sarcelle)"><b>J2 · Mardi 23</b><span>San Marco<br>et Castello</span></div>
+  <div class="corps">
+    <div class="r"><div class="h">8h30</div><div><p>Petit-déj à l'hôtel, puis vaporetto <b>ligne 2</b> Tronchetto → San Marco (~40 min, la plus belle façon de découvrir le Grand Canal).</p></div></div>
+    <div class="r"><div class="h">9h15</div><div><p><b>Palais des Doges</b> (1h30-2h, 35 €, 30 € si acheté plus d'un mois avant). Le pont des Soupirs se voit de l'intérieur. Musée Correr inclus.</p><p><span class="opt">option</span> Itinéraires secrets : visite guidée des prisons et passages cachés (~20-26 €, places limitées).</p></div></div>
+    <div class="r"><div class="h">11h30</div><div><p><b>Basilique Saint-Marc</b>, sur le créneau réservé (10 €). <span class="opt">option</span> Pala d'Oro (+10 €) ou billet complet avec la <b>terrasse des chevaux</b> au-dessus de la place (30 €).</p></div></div>
+    <div class="r"><div class="h">13h00</div><div><p>Midi rapide : tramezzini, cicchetti ou pasta à emporter chez Dal Moro's (Castello).</p></div></div>
+    <div class="r"><div class="h">14h30</div><div><p>Balade : <b>Scala Contarini del Bovolo</b> (escalier en colimaçon, ~10 €), puis <b>Libreria Acqua Alta</b> (gratuit : les livres dans des gondoles, le chat).</p><p><span class="opt">option</span> <b>Campanile</b> de Saint-Marc (15 €), la vue d'en haut sur toute la ville.</p></div></div>
+    <div class="r"><div class="h">16h45</div><div><p>Coucher de soleil : vaporetto ligne 2 de San Zaccaria à <b>San Giorgio Maggiore</b> (en face). Clocher avec vue sur la place Saint-Marc (~8 €), moins de monde que le Campanile.</p></div></div>
+    <div class="r"><div class="h">19h30</div><div><p>Dîner dans le quartier Castello, au calme, loin de la place.</p></div></div>
+    <p class="note" style="margin-top:6px"><span class="ferme">fermé mardi</span> Peggy Guggenheim, Punta della Dogana.</p>
+  </div>
+</div>
+
+<div class="carte jour">
+  <div class="tete" style="background:var(--lilas)"><b>J3 · Mercredi 24</b><span>Rialto, Dorsoduro<br>soirée spéciale</span></div>
+  <div class="corps">
+    <div class="r"><div class="h">9h00</div><div><p><b>Marché du Rialto</b> le matin (fruits, légumes, ambiance). Café au comptoir avec les Vénitiens.</p></div></div>
+    <div class="r"><div class="h">10h30</div><div><p>Traversée en <b>traghetto</b> (gondole des Vénitiens, 2 €, debout comme eux), puis un musée au choix :</p><p>· <b>Peggy Guggenheim</b> (17 €) : art moderne, terrasse sur le Grand Canal, expo sur le verre en ce moment.<br>· ou <b>Gallerie dell'Accademia</b> (15 €) : grands peintres vénitiens.</p></div></div>
+    <div class="r"><div class="h">13h00</div><div><p>Midi : pizza ou cicchetti, puis gelato sur les <b>Zattere</b> au soleil (Nico, ou Il Doge à Campo Santa Margherita).</p></div></div>
+    <div class="r"><div class="h">14h30</div><div><p>Balade dans Dorsoduro : <b>Squero di San Trovaso</b> (atelier où l'on fabrique les gondoles), Santa Maria della Salute (gratuit), pointe de la Dogana.</p><p><span class="opt">option</span> À la place : demi-journée à <b>Murano</b> (verre soufflé, 10 min de vaporetto depuis Fondamente Nove) et <b>Burano</b> (maisons colorées, +40 min).</p></div></div>
+    <div class="r"><div class="h">17h30</div><div><p>Apéro à <b>Campo Santa Margherita</b> (le spritz le moins cher de Venise).</p></div></div>
+    <div class="r"><div class="h">18h30</div><div><p><span class="opt">option</span> <b>Balade en gondole</b> de nuit (~100 € les 30 min pour la gondole, pas par personne). Le soir, c'est le plus beau moment.</p></div></div>
+    <div class="r"><div class="h">20h00</div><div><p><b>Dîner spécial</b> réservé (voir <a href="#manger">Manger</a>).</p></div></div>
+  </div>
+</div>
+
+<div class="carte jour">
+  <div class="tete" style="background:var(--corail)"><b>J4 · Jeudi 25</b><span>départ<br>vol 18h30</span></div>
+  <div class="corps">
+    <div class="r"><div class="h">9h00</div><div><p>Petit-déj, check-out. <b>On laisse les valises à la réception</b> (à demander la veille).</p></div></div>
+    <div class="r"><div class="h">10h00</div><div><p>Cannaregio, le quartier des Vénitiens : <b>Ghetto</b>, fondamenta della Misericordia et degli Ormesini, Strada Nova, Ca' d'Oro.</p></div></div>
+    <div class="r"><div class="h">12h30</div><div><p>Dernier repas : cicchetti au bord du canal (Al Timon) ou tramezzini, dernier gelato.</p></div></div>
+    <div class="r"><div class="h">15h00</div><div><p>Retour à pied jusqu'à Piazzale Roma (~25 min), puis People Mover jusqu'à l'hôtel. On récupère les valises.</p></div></div>
+    <div class="r"><div class="h">15h45</div><div><p><b>Départ de l'hôtel</b> : People Mover, puis bus ATVO à Piazzale Roma (20-25 min).</p></div></div>
+    <div class="r"><div class="h">16h30</div><div><p>Aéroport Marco Polo, 2 h avant le vol. Décollage à <b>18h30</b>.</p></div></div>
+  </div>
+</div>
+
+<!-- ============ BUDGET ============ -->
+<h2 id="budget">Budget<small>pour 2 personnes · coche ce que tu veux garder</small></h2>
+<p class="note" style="margin:0 4px">Le total se calcule tout seul et tes choix restent enregistrés sur ce téléphone. Les prix sont ceux de 2026, à revérifier au moment de réserver. Train, vol et hôtel sont déjà payés et ne sont pas comptés.</p>
+
+<div class="carte" id="choix">
+  <h3>Transports</h3>
+  <label class="c"><input type="checkbox" id="b-atvo" data-prix="40" checked><span class="t">Bus ATVO aéroport ↔ Piazzale Roma, aller-retour<small>20 € A/R par personne</small></span><span class="prix">40 €</span></label>
+  <label class="c"><input type="checkbox" id="b-pm" data-prix="18" checked><span class="t">People Mover, ~6 trajets chacun<small>1,50 € le trajet, pas compris dans le pass</small></span><span class="prix">18 €</span></label>
+  <label class="c"><input type="checkbox" id="b-pass" data-prix="90" checked><span class="t">Pass vaporetto 72 h<small>45 € par personne. Valider le lundi vers 17h, il dure jusqu'au jeudi 17h</small></span><span class="prix">90 €</span></label>
+  <label class="c"><input type="checkbox" id="b-rolling" data-prix="78"><span class="t">À la place du pass : Rolling Venice (moins de 30 ans)<small>Carte 6 € + pass 3 jours jeune ~33 €, par personne. Ne coche pas les deux.</small></span><span class="prix">78 €</span></label>
+  <label class="c"><input type="checkbox" id="b-taxe" data-prix="21" checked><span class="t">Taxe de séjour, payée à l'hôtel<small>3,50 € par personne et par nuit</small></span><span class="prix">21 €</span></label>
+
+  <h3>Visites</h3>
+  <label class="c"><input type="checkbox" id="b-doges" data-prix="60" checked><span class="t">Palais des Doges + Musée Correr<small>30 € en ligne si acheté avant le 22 janvier (sinon 35 €)</small></span><span class="prix">60 €</span></label>
+  <label class="c"><input type="checkbox" id="b-secrets" data-prix="50"><span class="t">Itinéraires secrets du Palais<small>~25 € par personne, visite guidée</small></span><span class="prix">50 €</span></label>
+  <label class="c"><input type="checkbox" id="b-basilique" data-prix="20" checked><span class="t">Basilique Saint-Marc, entrée simple<small>10 € par personne, créneau réservé</small></span><span class="prix">20 €</span></label>
+  <label class="c"><input type="checkbox" id="b-basilique2" data-prix="40"><span class="t">Supplément billet complet : Pala d'Oro + terrasse des chevaux<small>30 € au lieu de 10 €</small></span><span class="prix">+40 €</span></label>
+  <label class="c"><input type="checkbox" id="b-campanile" data-prix="30"><span class="t">Campanile de Saint-Marc<small>15 € par personne</small></span><span class="prix">30 €</span></label>
+  <label class="c"><input type="checkbox" id="b-bovolo" data-prix="20" checked><span class="t">Scala Contarini del Bovolo<small>~10 € par personne</small></span><span class="prix">20 €</span></label>
+  <label class="c"><input type="checkbox" id="b-giorgio" data-prix="16" checked><span class="t">Clocher de San Giorgio Maggiore<small>~8 € par personne</small></span><span class="prix">16 €</span></label>
+  <label class="c"><input type="checkbox" id="b-gugg" data-prix="34" checked><span class="t">Peggy Guggenheim<small>17 € (9 € étudiant de moins de 26 ans)</small></span><span class="prix">34 €</span></label>
+  <label class="c"><input type="checkbox" id="b-accad" data-prix="30"><span class="t">Gallerie dell'Accademia<small>15 € (2 € pour les 18-25 ans de l'UE)</small></span><span class="prix">30 €</span></label>
+  <label class="c"><input type="checkbox" id="b-traghetto" data-prix="4" checked><span class="t">Traghetto (traversée du Grand Canal)<small>2 € par personne</small></span><span class="prix">4 €</span></label>
+  <label class="c"><input type="checkbox" id="b-gondole" data-prix="100"><span class="t">Gondole le soir, 30 min<small>prix pour la gondole entière (~80 € en journée)</small></span><span class="prix">100 €</span></label>
+  <label class="c"><input type="checkbox" id="b-murano" data-prix="40"><span class="t">Murano + Burano : démo de verre soufflé et un petit souvenir<small>vaporetto compris dans le pass</small></span><span class="prix">40 €</span></label>
+
+  <h3>Manger (estimations pour 2)</h3>
+  <label class="c"><input type="checkbox" id="b-m1" data-prix="50" checked><span class="t">J1 soir : spritz au bacaro + pizza ou trattoria</span><span class="prix">50 €</span></label>
+  <label class="c"><input type="checkbox" id="b-m2" data-prix="30" checked><span class="t">J2 midi : tramezzini, cicchetti ou pasta à emporter</span><span class="prix">30 €</span></label>
+  <label class="c"><input type="checkbox" id="b-m3" data-prix="70" checked><span class="t">J2 soir : trattoria</span><span class="prix">70 €</span></label>
+  <label class="c"><input type="checkbox" id="b-m4" data-prix="30" checked><span class="t">J3 midi : pizza ou cicchetti</span><span class="prix">30 €</span></label>
+  <label class="c"><input type="checkbox" id="b-m5" data-prix="120" checked><span class="t">J3 soir : dîner spécial<small>compter de 90 à 150 € selon l'adresse</small></span><span class="prix">120 €</span></label>
+  <label class="c"><input type="checkbox" id="b-m6" data-prix="30" checked><span class="t">J4 midi : cicchetti</span><span class="prix">30 €</span></label>
+  <label class="c"><input type="checkbox" id="b-extra" data-prix="80" checked><span class="t">Gelati, cafés, spritz en plus, eau<small>~20 € par jour</small></span><span class="prix">80 €</span></label>
+  <label class="c"><input type="checkbox" id="b-souv" data-prix="50"><span class="t">Souvenirs<small>masque, verre de Murano…</small></span><span class="prix">50 €</span></label>
+
+  <div class="total"><span>Total choisi<br>pour vous 2</span><b id="total">0 €</b></div>
+</div>
+
+<!-- ============ À RÉSERVER ============ -->
+<h2 id="reserver">À réserver<small>coche quand c'est fait</small></h2>
+<div class="carte" id="taches">
+  <label class="c"><input type="checkbox" id="t-hotel"><span class="t"><b>Vérifier la réservation d'hôtel</b> : adresse Isola Nova del Tronchetto 16, heure du check-in, horaires du petit-déj. Demander à laisser les valises le 25.<small>+39 041 0988129 · venezia@hotelbb.com</small></span><span class="date">maintenant</span></label>
+  <label class="c"><input type="checkbox" id="t-ceam"><span class="t"><b>Carte européenne d'assurance maladie</b> (gratuite, sur ameli.fr), une pour chacun<small>Délai d'envoi d'environ 2 semaines</small></span><span class="date">avant 1er fév.</span></label>
+  <label class="c"><input type="checkbox" id="t-doges"><span class="t"><b>Palais des Doges</b> en ligne (30 € au lieu de 35 €), pour le mardi 23 à 9h15<small>palazzoducale.visitmuve.it</small></span><span class="date">avant 22 janv.</span></label>
+  <label class="c"><input type="checkbox" id="t-secrets"><span class="t"><b>Itinéraires secrets</b> si vous les voulez (peu de places)</span><span class="date">avant 22 janv.</span></label>
+  <label class="c"><input type="checkbox" id="t-basilique"><span class="t"><b>Basilique Saint-Marc</b>, créneau du mardi 23 vers 11h30 (billets nominatifs)<small>tickets.basilicasanmarco.it</small></span><span class="date">avant 8 fév.</span></label>
+  <label class="c"><input type="checkbox" id="t-diner"><span class="t"><b>Dîner spécial</b> du mercredi 24 à 20h (par téléphone ou en ligne). Préciser « niente pesce » pour Mathis.</span><span class="date">avant 10 fév.</span></label>
+  <label class="c"><input type="checkbox" id="t-gugg"><span class="t"><b>Peggy Guggenheim</b> ou Accademia, mercredi 24 à 10h30, créneau en ligne<small>guggenheim-venice.it</small></span><span class="date">avant 17 fév.</span></label>
+  <label class="c"><input type="checkbox" id="t-atvo"><span class="t"><b>Bus ATVO</b> A/R : en ligne (webticketing.atvo.it) ou au distributeur de l'aéroport</span><span class="date">avant 22 fév.</span></label>
+  <label class="c"><input type="checkbox" id="t-rolling"><span class="t"><b>Pass vaporetto</b> 72 h, ou Rolling Venice si vous avez moins de 30 ans, sur veneziaunica.it (ou au guichet à Piazzale Roma)</span><span class="date">avant 22 fév.</span></label>
+  <label class="c"><input type="checkbox" id="t-maree"><span class="t"><b>La veille</b> : regarder la météo et la marée (acqua alta) sur comune.venezia.it/maree</span><span class="date">21 fév.</span></label>
+</div>
+
+<!-- ============ MANGER ============ -->
+<h2 id="manger">Manger<small>sans poisson ni fruits de mer pour Mathis</small></h2>
+
+<div class="carte alerte">
+  <h3 style="margin-top:0">Pour Mathis</h3>
+  <p>Dire en commandant :</p>
+  <p class="phrase">« Non mangio pesce né frutti di mare. »</p>
+  <p style="margin-top:8px"><b>À éviter</b> (spécialités de poisson) : baccalà mantecato, sarde in saor, bigoli in salsa (anchois), seppie al nero, frittura mista, risotto di mare.</p>
+  <p style="margin-top:6px"><b>Bons choix</b> : polpette (boulettes de viande), crostini au prosciutto ou à la sopressa, mozzarella in carrozza, <i>fegato alla veneziana</i> (foie aux oignons), risi e bisi (riz aux petits pois), pasta e fagioli, pâtes au ragù, pizza.</p>
+</div>
+
+<div class="carte">
+  <h3 style="margin-top:0">Bacari (cicchetti + spritz, sans réserver)</h3>
+  <ul class="l">
+    <li><b>Cantina Do Spade</b> · Rialto · ~10h-15h et 18h-22h, il y a des places assises. <span class="prix">€</span></li>
+    <li><b>All'Arco</b> · Rialto · le midi seulement, souvent plein vers 12h30. Beaucoup de poisson, mais aussi de la charcuterie. <span class="prix">€</span></li>
+    <li><b>Cantina Do Mori</b> · Rialto · un des plus vieux bacari de Venise. <span class="prix">€</span></li>
+    <li><b>Cantine del Vino già Schiavi</b> · Dorsoduro, face au Squero · crostini, prix doux. <span class="prix">€</span></li>
+    <li><b>Al Timon</b> · Cannaregio, sur un bateau amarré · grillades de viande, ouvert tard. <span class="prix">€-€€</span></li>
+    <li><b>Campo Santa Margherita</b> · Dorsoduro · plusieurs bars, le spritz le moins cher de la ville. <span class="prix">€</span></li>
+  </ul>
+  <p class="note" style="margin-top:8px">Prix : cicchetto 1,50-3 €, spritz 3-5 € (jusqu'à 8 € près de Saint-Marc), café au comptoir 1,50 €.</p>
+</div>
+
+<div class="carte">
+  <h3 style="margin-top:0">Sur le pouce</h3>
+  <ul class="l">
+    <li><b>Dal Moro's</b> · Castello · pâtes fraîches à emporter dans une boîte. <span class="prix">~10 €</span></li>
+    <li><b>Antico Forno</b> · Rialto · pizza à la part. <span class="prix">3-5 €</span></li>
+    <li><b>Pizzeria Ae Oche</b> · Santa Croce, sur le chemin de l'hôtel · grandes pizzas, pas chères. <span class="prix">10-15 €</span></li>
+    <li><b>Bar Tiziano</b> · Cannaregio · tramezzini (sandwichs vénitiens). <span class="prix">2-4 €</span></li>
+  </ul>
+</div>
+
+<div class="carte">
+  <h3 style="margin-top:0">Trattorias et soirée spéciale (réserver)</h3>
+  <ul class="l">
+    <li><b>Trattoria alla Scala</b> · San Marco · cuisine vénitienne. <span class="prix">30-50 € /pers.</span></li>
+    <li><b>Taverna La Fenice</b> · San Marco · cadre romantique, à côté de l'opéra. Notre idée pour le dîner spécial. <span class="prix">€€-€€€</span></li>
+    <li><b>Osteria Al Squero</b> · Dorsoduro · cicchetti face à l'atelier des gondoles. <span class="prix">€</span></li>
+    <li><b>Al Vecio Forno, Da Bubi</b> · petits budgets (« 30 € ou moins »). <span class="prix">€</span></li>
+  </ul>
+  <p class="note" style="margin-top:8px">Adresses tirées de guides : horaires et jours de fermeture à vérifier sur Google Maps la veille. Au restaurant, le <i>coperto</i> (couvert, 1,50-3 € par personne) est normal. Le pourboire n'est pas obligatoire.</p>
+</div>
+
+<div class="carte">
+  <h3 style="margin-top:0">Gelato et douceurs</h3>
+  <ul class="l">
+    <li><b>Gelatoteca Suso</b> · près du Rialto · la plus connue.</li>
+    <li><b>Il Doge</b> · Campo Santa Margherita · bon et pas cher (prendre du liquide).</li>
+    <li><b>Nico</b> · Zattere · le « gianduiotto », à déguster au soleil face à la Giudecca.</li>
+    <li><b>Gelateria Ca' d'Oro</b> · Strada Nova · prix raisonnables.</li>
+    <li><b>Caffè Florian</b> · place Saint-Marc · pour le plaisir : un café en salle coûte ~6,50 €, plus 6-7 € par personne quand l'orchestre joue. Au comptoir, c'est bien moins cher.</li>
+  </ul>
+</div>
+
+<!-- ============ PRATIQUE ============ -->
+<h2 id="pratique">Pratique<small>tout ce qu'il faut sur place</small></h2>
+
+<div class="carte">
+  <h3 style="margin-top:0">Hôtel</h3>
+  <p><b>B&amp;B HOTEL Venezia Laguna</b><br>Isola Nova del Tronchetto 16, 30135 Venezia<br><a href="tel:+390410988129">+39 041 0988129</a> · <a href="https://maps.google.com/?q=B%26B+HOTEL+Venezia+Laguna+Tronchetto">ouvrir dans Maps</a></p>
+  <p class="note" style="margin-top:6px">À côté de l'arrêt Tronchetto du People Mover et du vaporetto ligne 2. À pied jusqu'à Piazzale Roma : 15-20 min.</p>
+</div>
+
+<div class="carte">
+  <h3 style="margin-top:0">Se déplacer</h3>
+  <ul class="l">
+    <li><b>Aéroport → Venise</b> : bus ATVO, arrêt C, sortie 3 → Piazzale Roma (20 min). <span class="prix">12 € /pers.</span></li>
+    <li><b>People Mover</b> Tronchetto ↔ Piazzale Roma : 3 min, du lundi au samedi de 7h à ~22h50. <span class="prix">1,50 €</span></li>
+    <li><b>Vaporetto</b> : ligne 2 (Tronchetto, Rialto, San Marco, San Giorgio), ligne 1 (tout le Grand Canal, lente), 4.1/4.2 (Murano), 12 (Burano). Toujours <b>valider</b> la carte avant de monter. <span class="prix">9,50 € le trajet</span></li>
+    <li><b>Traghetto</b> : gondole qui traverse le Grand Canal, payer en liquide. <span class="prix">2 €</span></li>
+    <li><b>Appli</b> : AVM Venezia pour les horaires et les billets. À pied, Venise se traverse en ~1 h : on marche beaucoup.</li>
+  </ul>
+</div>
+
+<div class="carte">
+  <h3 style="margin-top:0">Météo et acqua alta</h3>
+  <p>Fin février : 1-4 °C le matin, 8-10 °C l'après-midi, souvent du brouillard, de la pluie 1 jour sur 3. Prendre <b>des chaussures imperméables</b>, un bonnet, des gants et un parapluie.</p>
+  <p style="margin-top:6px"><b>Acqua alta</b> (marée haute) : possible en février, surtout place Saint-Marc. Prévisions sur <a href="https://www.comune.venezia.it/maree">comune.venezia.it/maree</a>. Des sirènes préviennent quelques heures avant. Des bottes jetables se vendent 3-5 € sur place.</p>
+</div>
+
+<div class="carte">
+  <h3 style="margin-top:0">Règles (amendes jusqu'à 500 €)</h3>
+  <ul class="l">
+    <li>Pas de pique-nique ni de repas assis sur les ponts, les marches des églises ou la place Saint-Marc.</li>
+    <li>Pas de vélo, pas de baignade. Sur les ponts et dans les ruelles, on garde la droite.</li>
+    <li>L'eau des fontaines publiques est potable et gratuite : prenez une gourde.</li>
+    <li>Toilettes publiques : 1,50 € (1 € au Tronchetto). Gardez un peu de monnaie.</li>
+  </ul>
+</div>
+
+<div class="carte">
+  <h3 style="margin-top:0">Urgences</h3>
+  <ul class="l">
+    <li><b><a href="tel:112">112</a></b> · numéro d'urgence européen</li>
+    <li><b><a href="tel:118">118</a></b> · urgences médicales</li>
+    <li>Prendre la carte d'identité et la carte européenne d'assurance maladie.</li>
+  </ul>
+</div>
+
+<footer>ti amo · ci vediamo a Venezia</footer>
+</main>
+
+<script>
+  // Cases à cocher mémorisées sur le téléphone + total du budget
+  const cases = document.querySelectorAll('input[type=checkbox]');
+  const memo = JSON.parse(localStorage.getItem('venise-choix') || '{}');
+  const totalEl = document.getElementById('total');
+  function maj() {
+    let total = 0;
+    cases.forEach(c => {
+      if (c.dataset.prix && c.checked) total += +c.dataset.prix;
+      if (c.closest('#taches')) c.parentElement.classList.toggle('fait', c.checked);
+    });
+    totalEl.textContent = total + ' €';
+  }
+  cases.forEach(c => {
+    if (c.id in memo) c.checked = memo[c.id];
+    c.addEventListener('change', () => { memo[c.id] = c.checked; localStorage.setItem('venise-choix', JSON.stringify(memo)); maj(); });
+  });
+  maj();
+</script>
+</body>
+</html>
